@@ -475,3 +475,9 @@ section.block.works-page { padding-top: 0; }
 .hero .hero-video { margin: 14px 0 0; font-size: 15px; }
 .hero .hero-video a { color: var(--navy); font-weight: 700; text-underline-offset: 4px; }
 .hero .hero-video a:hover { color: var(--accent); }
+
+/* AI秘書との分担（トップ #ai-team） */
+.team-figure { margin: 0 0 32px; }
+.team-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 8px 24px rgba(31, 58, 95, .10); }
+.team-text p { line-height: 1.95; }
+#ai-team .more { margin-top: 32px; }
