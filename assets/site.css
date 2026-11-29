@@ -483,3 +483,15 @@ section.block.works-page { padding-top: 0; }
 #ai-team .more { margin-top: 32px; }
 /* ページ内リンクの飛び先が固定ヘッダーに隠れないように */
 .plan[id] { scroll-margin-top: 96px; }
+
+/* AIを人に教えたいと思ったきっかけ（トップ #teach：大見出しの下に2つの話） */
+.teach-lead { font-size: 16px; line-height: 1.95; margin: 0 0 56px; max-width: 40em; text-wrap: pretty; }
+.chapter h3 { font-family: "Noto Serif JP", serif; color: var(--navy); margin: 0; font-size: 22px; line-height: 1.6; }
+.chapter + .chapter { margin-top: 56px; padding-top: 56px; border-top: 1px dashed var(--line); }
+#teach .chapter { scroll-margin-top: 96px; }
+@media (max-width: 860px) {
+  .teach-lead { margin-bottom: 40px; }
+  .chapter h3 { font-size: 20px; }
+  .chapter + .chapter { margin-top: 40px; padding-top: 40px; }
+}
+
