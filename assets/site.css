@@ -481,3 +481,5 @@ section.block.works-page { padding-top: 0; }
 .team-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 8px 24px rgba(31, 58, 95, .10); }
 .team-text p { line-height: 1.95; }
 #ai-team .more { margin-top: 32px; }
+/* ページ内リンクの飛び先が固定ヘッダーに隠れないように */
+.plan[id] { scroll-margin-top: 96px; }
