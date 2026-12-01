@@ -495,3 +495,11 @@ section.block.works-page { padding-top: 0; }
   .chapter + .chapter { margin-top: 40px; padding-top: 40px; }
 }
 
+/* 動線改善（2026-12-01）：サービスのカード内の相談ボタン・トップの資料ダウンロード */
+.plan .plan-cta { margin: 16px 0 0; }
+#can .can-col .can-dl { margin-top: 12px; font-weight: 500; font-size: 14.5px; }
+
+@media (min-width: 861px) {
+  /* 資料のリンクがない列も、料金の行の高さをそろえる */
+  #can .can-col:not(:has(.can-dl))::after { content: ""; display: block; height: var(--can-dl-h, 40px); }
+}
