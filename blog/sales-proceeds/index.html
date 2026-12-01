@@ -4,12 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJNTJTMES1"></script>
+<!-- Googleアナリティクス：本番のアドレス（profile.matsuo03.com）で開いたときだけ読み込む。ローカルでの確認は記録しない -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-YJNTJTMES1');
+  if (location.hostname === 'profile.matsuo03.com') {
+    var gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-YJNTJTMES1';
+    document.head.appendChild(gaScript);
+    gtag('js', new Date());
+    gtag('config', 'G-YJNTJTMES1');
+  }
 </script>
 <title>300万円の着服が判明！売上金とともに消えた会社への信頼｜オフィスマツオ</title>
 <meta name="description" content="「このレジ、取り消し処理が多くないですか？」 パート従業員による、この一言で事件は発覚しました。レジ操作を誤った時に会計を取り消す処理を悪用し、浮いた金額をある従業員が着服していたのです。調査の結果、総額300万円の被害">

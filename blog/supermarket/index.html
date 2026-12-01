@@ -4,12 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJNTJTMES1"></script>
+<!-- Googleアナリティクス：本番のアドレス（profile.matsuo03.com）で開いたときだけ読み込む。ローカルでの確認は記録しない -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-YJNTJTMES1');
+  if (location.hostname === 'profile.matsuo03.com') {
+    var gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-YJNTJTMES1';
+    document.head.appendChild(gaScript);
+    gtag('js', new Date());
+    gtag('config', 'G-YJNTJTMES1');
+  }
 </script>
 <title>【元人事が解説】スーパーへの就職はブラック？やめとけと言われる理由｜オフィスマツオ</title>
 <meta name="description" content="「スーパーマーケットはブラックだからやめとけ」「労働時間が長くて休みが少ない」「スーパーは学べるものがない」 このような言葉を耳にする人もいるのではないでしょうか。 確かに、小売業は営業時間が長く年中無休の店舗も多いため">

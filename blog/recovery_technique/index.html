@@ -4,12 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJNTJTMES1"></script>
+<!-- Googleアナリティクス：本番のアドレス（profile.matsuo03.com）で開いたときだけ読み込む。ローカルでの確認は記録しない -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-YJNTJTMES1');
+  if (location.hostname === 'profile.matsuo03.com') {
+    var gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-YJNTJTMES1';
+    document.head.appendChild(gaScript);
+    gtag('js', new Date());
+    gtag('config', 'G-YJNTJTMES1');
+  }
 </script>
 <title>不採用のピンチを内定に変えた就活生！歴30年の元採用担当が教えるリカバリー術｜オフィスマツオ</title>
 <meta name="description" content="「さっそく、本日からメンタルトレーニングをはじめております。二度と同じ失敗は繰り返さないことをお誓い申し上げます。」これは、最終面接に遅刻してしまった学生からのお詫びメールの一文です。「面接に遅刻なんて間違いなくアウトで">

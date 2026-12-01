@@ -4,12 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJNTJTMES1"></script>
+<!-- Googleアナリティクス：本番のアドレス（profile.matsuo03.com）で開いたときだけ読み込む。ローカルでの確認は記録しない -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-YJNTJTMES1');
+  if (location.hostname === 'profile.matsuo03.com') {
+    var gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-YJNTJTMES1';
+    document.head.appendChild(gaScript);
+    gtag('js', new Date());
+    gtag('config', 'G-YJNTJTMES1');
+  }
 </script>
 <title>商社からの転職は難しい？商社出身者が転職するポイントとおすすめの転職先を解説｜オフィスマツオ</title>
 <meta name="description" content="商社からの転職は難しいのか。商社を辞めたい理由、商社出身者の強みとアピールポイント、転職を成功させるポイントと注意点、総合商社・専門商社それぞれのおすすめの転職先を解説します。">

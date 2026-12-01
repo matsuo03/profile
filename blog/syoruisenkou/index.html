@@ -4,12 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJNTJTMES1"></script>
+<!-- Googleアナリティクス：本番のアドレス（profile.matsuo03.com）で開いたときだけ読み込む。ローカルでの確認は記録しない -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-YJNTJTMES1');
+  if (location.hostname === 'profile.matsuo03.com') {
+    var gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-YJNTJTMES1';
+    document.head.appendChild(gaScript);
+    gtag('js', new Date());
+    gtag('config', 'G-YJNTJTMES1');
+  }
 </script>
 <title>就活生が書類選考で落ちる6つの共通点。対策と受かるポイントも紹介｜オフィスマツオ</title>
 <meta name="description" content="就職する際の一次審査で書類選考が実施されることは少なくありません。応募書類を一生懸命書いたのに「なかなか書類選考に通らない」という悩みを持っている就活生も多いのではないでしょうか。私は、企業の人事部で採用担当を30年にわ">
