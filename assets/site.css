@@ -503,3 +503,28 @@ section.block.works-page { padding-top: 0; }
   /* 資料のリンクがない列も、料金の行の高さをそろえる */
   #can .can-col:not(:has(.can-dl))::after { content: ""; display: block; height: var(--can-dl-h, 40px); }
 }
+
+/* =========================================================
+   事例のページ（/cases/）2026-12-11
+   ========================================================= */
+.cases-page .genre-title { font-size: 22px; }
+.cases-page .genre-head .work-tag { margin-bottom: 10px; }
+.case-figure { margin: 0 0 28px; }
+.case-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 8px 24px rgba(31, 58, 95, .10); }
+.case-figure.narrow { max-width: 320px; }
+.case-figure figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.case-facts { display: grid; grid-template-columns: 7em 1fr; gap: 16px 24px; margin: 0 0 24px; }
+.case-facts dt { font-weight: 700; color: var(--navy); font-size: 15px; line-height: 1.9; }
+.case-facts dd { margin: 0; font-size: 15px; line-height: 1.9; text-wrap: pretty; }
+.case-facts dd p { margin: 0 0 1em; }
+.case-facts dd p:last-child { margin-bottom: 0; }
+.case-prompt { white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.8; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 0 0 1em; }
+.case-note { font-size: 15px; line-height: 1.9; margin: 0 0 12px; }
+@media (max-width: 560px) {
+  .case-facts { grid-template-columns: 1fr; gap: 4px; }
+  .case-facts dd { margin-bottom: 12px; }
+}
+/* 下書きの印（公開前に消す） */
+.draft-note { background: #fff4c2; border-bottom: 1px solid #e6cf6a; }
+.draft-note p { margin: 0; padding: 12px 0; font-size: 14px; line-height: 1.7; }
+mark.flag { background: #fff4c2; color: #7a4b00; font-weight: 700; padding: 0 4px; border-radius: 4px; }
