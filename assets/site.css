@@ -531,18 +531,27 @@ section.block.works-page { padding-top: 0; }
   .case-facts dd { margin-bottom: 12px; }
 }
 
-/* 人事×AIのコラム（トップの区切り）2026-12-12 */
+/* 人事×AIのコラム（トップの区切り）2026-12-12
+   カードは新しい3本まで。1本のときは横長のカード、2本以上はPCで横並び・スマホで縦並び（カードを足すだけで切り替わる） */
 #column .column-lead { margin: 0 0 32px; color: var(--muted); }
-.column-card { display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: var(--ink); text-decoration: none; transition: transform .2s; }
+#column .wrap.narrow:has(.column-card:nth-child(2)) { max-width: 1040px; }
+.column-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.column-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: var(--ink); text-decoration: none; transition: transform .2s; }
 .column-card:hover { transform: translateY(-3px); }
 .column-card-thumb img { display: block; width: 100%; height: auto; }
-.column-card-body { display: block; padding: 18px 24px 18px 0; }
-.column-card-title { display: block; font-weight: 700; font-size: 17px; line-height: 1.7; }
-.column-card-desc { display: block; margin-top: 8px; font-size: 14.5px; line-height: 1.8; color: var(--muted); }
+.column-card-body { display: block; padding: 16px 20px 20px; }
+.column-card-title { display: block; font-weight: 700; font-size: 15.5px; line-height: 1.7; }
+.column-card-desc { display: block; margin-top: 8px; font-size: 14px; line-height: 1.8; color: var(--muted); }
+/* 1本だけのとき：横長のカード */
+.column-card:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: center; }
+.column-card:only-child .column-card-body { padding: 18px 24px 18px 0; }
+.column-card:only-child .column-card-title { font-size: 17px; }
+.column-card:only-child .column-card-desc { font-size: 14.5px; }
 #column .column-more { margin-top: 32px; }
 @media (max-width: 860px) {
-  .column-card { grid-template-columns: 1fr; gap: 0; }
-  .column-card-body { padding: 16px 20px 20px; }
+  .column-cards { grid-template-columns: 1fr; }
+  .column-card:only-child { display: flex; gap: 0; }
+  .column-card:only-child .column-card-body { padding: 16px 20px 20px; }
 }
 /* トップのメニューにコラムを足したため、PCの幅が狭いときは間を詰めて1行に収める */
 @media (min-width: 861px) and (max-width: 1080px) {

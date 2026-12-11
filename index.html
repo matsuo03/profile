@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=20261211b">
-<link rel="stylesheet" href="assets/site.css?v=20261212a">
+<link rel="stylesheet" href="assets/site.css?v=20261212b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -258,18 +258,21 @@
     </div>
   </section>
 
-  <!-- ここから：人事×AIのコラム（新しい記事を上に足す） -->
+  <!-- ここから：人事×AIのコラム（新しい3本まで。1本は横長、2本以上はPCで横並び） -->
   <section class="block compact alt" id="column">
     <div class="wrap narrow">
       <h2 class="h2">人事×AIのコラム</h2>
       <p class="column-lead">求人票づくりなど、人事の仕事をAIで行う手順と、人事が確かめることを書いています。</p>
-      <a class="column-card" href="column/kyujinhyo-ai/">
-        <span class="column-card-thumb"><img src="column/kyujinhyo-ai/img/eyecatch.webp" alt="" width="1200" height="630" loading="lazy"></span>
-        <span class="column-card-body">
-          <span class="column-card-title">求人票をAI（ChatGPT）で作る手順｜依頼文3つと人事が確かめる4つのこと</span>
-          <span class="column-card-desc">求人票の下書きをChatGPTで作る手順と、公開前に人事が確かめる4つのことを、実際の画面で紹介します。</span>
-        </span>
-      </a>
+      <div class="column-cards">
+        <!-- 新しい記事を上に足す。トップは新しい3本まで（4本目からは、いちばん下のカードを消す。一覧には残す） -->
+        <a class="column-card" href="column/kyujinhyo-ai/">
+          <span class="column-card-thumb"><img src="column/kyujinhyo-ai/img/eyecatch.webp" alt="" width="1200" height="630" loading="lazy"></span>
+          <span class="column-card-body">
+            <span class="column-card-title">求人票をAI（ChatGPT）で作る手順｜依頼文3つと人事が確かめる4つのこと</span>
+            <span class="column-card-desc">求人票の下書きをChatGPTで作る手順と、公開前に人事が確かめる4つのことを、実際の画面で紹介します。</span>
+          </span>
+        </a>
+      </div>
       <p class="more column-more"><a class="btn btn-ghost" href="column/index.html">コラムの一覧を見る</a></p>
     </div>
   </section>
