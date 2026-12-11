@@ -209,8 +209,6 @@ section.compact { padding: 96px 0; }
 .v2 .contact .sns a { color: var(--navy); }
 .v2 .contact-action .btn { display: inline-block; }
 footer { background: var(--surface); }
-.footer-sns { margin: 0 0 6px; }
-.footer-sns a { color: var(--muted); margin: 0 10px; display: inline-block; }
 
 /* ---------- サービスページ ---------- */
 .v2 .page-hero { padding: 96px 0 96px; }

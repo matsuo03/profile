@@ -262,6 +262,9 @@ section.alt .plan { background: var(--bg); }
 .more-links a:hover { border-color: var(--navy); }
 .footer-links { margin: 0 0 6px; }
 .footer-links a { color: var(--muted); margin: 0 10px; }
+/* フッターのSNS（全ページ共通・2026-12-11） */
+.footer-sns { margin: 0 0 6px; }
+.footer-sns a { color: var(--muted); margin: 0 10px; display: inline-block; }
 
 @media (max-width: 860px) {
   .page-hero { padding: 40px 0 40px; }
