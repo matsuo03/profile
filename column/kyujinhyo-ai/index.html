@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<!-- Googleアナリティクス：本番のアドレス（profile.matsuo03.com）で開いたときだけ読み込む。ローカルでの確認は記録しない -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  if (location.hostname === 'profile.matsuo03.com') {
+    var gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-YJNTJTMES1';
+    document.head.appendChild(gaScript);
+    gtag('js', new Date());
+    gtag('config', 'G-YJNTJTMES1');
+  }
+</script>
+<title>求人票をAI（ChatGPT）で作る手順｜依頼文3つと人事が確かめる4つのこと｜オフィスマツオ</title>
+<meta name="description" content="求人票の下書きは、ChatGPTの無料版に募集要項のメモと依頼文3つを貼れば作れます。ただし、AIが年齢の条件を本文に残した例もありました。人事30年の筆者が実際の画面で、作る手順と公開前に人事が確かめる4つのことを紹介します。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="求人票をAI（ChatGPT）で作る手順｜依頼文3つと人事が確かめる4つのこと｜オフィスマツオ">
+<meta property="og:description" content="求人票の下書きは、ChatGPTの無料版に募集要項のメモと依頼文3つを貼れば作れます。ただし、AIが年齢の条件を本文に残した例もありました。人事30年の筆者が実際の画面で、作る手順と公開前に人事が確かめる4つのことを紹介します。">
+<meta property="og:image" content="https://profile.matsuo03.com/column/kyujinhyo-ai/img/eyecatch.webp">
+<meta property="og:url" content="https://profile.matsuo03.com/column/kyujinhyo-ai/">
+<link rel="canonical" href="https://profile.matsuo03.com/column/kyujinhyo-ai/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css?v=20261211b">
+<link rel="stylesheet" href="../../assets/blog.css">
+<style>
+/* このページだけ：依頼文とメモのコードを、スマホでも横にはみ出さず折り返す */
+.post-body pre.prompt { margin: 0 0 1.6em; padding: 16px 18px; background: #f4f1ea; border: 1px solid var(--line); border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+.post-body pre.prompt code { font-family: inherit; font-size: 15px; line-height: 1.8; }
+.post-body figure img { width: 100%; }
+/* このページだけ：関連記事の欄がないため、相談の枠の下に余白をとる */
+.post-cta { margin-bottom: 80px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "求人票をAI（ChatGPT）で作る手順｜依頼文3つと人事が確かめる4つのこと", "description": "求人票の下書きは、ChatGPTの無料版に募集要項のメモと依頼文3つを貼れば作れます。ただし、AIが年齢の条件を本文に残した例もありました。人事30年の筆者が実際の画面で、作る手順と公開前に人事が確かめる4つのことを紹介します。", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "image": "https://profile.matsuo03.com/column/kyujinhyo-ai/img/eyecatch.webp", "author": {"@type": "Person", "name": "松尾隆弘", "url": "https://profile.matsuo03.com/"}, "publisher": {"@type": "Organization", "name": "オフィスマツオ", "url": "https://profile.matsuo03.com/"}, "mainEntityOfPage": "https://profile.matsuo03.com/column/kyujinhyo-ai/"}</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">オフィスマツオ</a>
+    <nav class="nav" aria-label="メニュー">
+      <a href="../../index.html">プロフィール</a>
+      <a href="../../training/index.html">AI研修</a>
+      <a href="../../support/index.html">導入支援</a>
+      <a href="../../services/index.html">サービスと料金</a>
+      <a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSe7q2_hIjnWbo7L6vINcAHowhrDMNCbb0qg3G1tJ8zzM8eirQ/viewform?usp=dialog" target="_blank" rel="noopener">無料相談</a>
+    </nav>
+  </div>
+</header>
+
+<main class="post">
+  <div class="post-wrap">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../../index.html">プロフィール</a><span>›</span><a href="../index.html">コラム</a><span>›</span>人事×AI</nav>
+    <p class="post-meta"><span class="cat">人事×AI</span><span>公開 <time datetime="2026-12-12">2026年12月12日</time></span></p>
+    <h1 class="post-title">求人票をAI（ChatGPT）で作る手順｜依頼文3つと人事が確かめる4つのこと</h1>
+    <img width="1280" height="720" class="post-eyecatch" src="img/eyecatch.webp" alt="求人票をAI（ChatGPT）で作る手順｜依頼文3つと人事が確かめる4つのこと">
+    <div class="post-body">
+<p>私は人事として30年働き、多くの求人票を書いてきました。ところが反応がないケースが多く、振り返ると書き方のコツを知らなかったのが原因でした。</p>
+
+<p>この記事では以下について紹介します。</p>
+
+<div class="is-style-big_icon_good"><ul>
+
+<li>架空の募集要項メモをChatGPTで下書きした実際の画面</li>
+
+<li>ChatGPTへの依頼文（3つ）</li>
+
+<li>公開前に人事が確認すべき項目</li>
+
+</ul></div>
+
+<p>また、面接1,000人以上、採用実績300人以上の経験をもとに、AIが作った文章を人事の目でどう読み解くかもお伝えします。</p>
+
+<h2>AIで求人票を作る前に知っておきたい、応募が来ない求人票の5つの共通点</h2>
+
+<p>応募が来ない求人票には、読んだ人が「働くイメージが湧かない」「条件に不安を感じる」「自分には無理そう」と判断して、応募をためらう共通点が5つあります。応募を増やすには、「誰に」「どんな仕事をして」「どんなメリットがあるか」を絞り込み、数字やエピソードで具体的に示すことが欠かせません。</p>
+
+<p>AIに下書きを頼む前に次の5つを頭に入れておき、頼んだあとも、先ほどの3点が押さえられているかを基準にして確かめます。</p>
+
+<h3>1. 仕事内容が抽象的すぎる</h3>
+
+<p>「営業全般」「事務作業」のような大まかな表現だけでは、誰に対して何をするのか分かりません。入社後の働き方を具体的に思い描けず、求職者は応募をためらいます。</p>
+
+<p>たとえば「顧客の課題を解決する提案営業」と書いても、新規開拓か既存先のフォローかが見えません。法人向けか個人向けか、扱う商材は何かという肝心な情報も抜けています。</p>
+
+<p>さらに、「ストラテジックマネージャー」のような社内独自の役職名も、外の人には意味が通じないでしょう。読み手が日々の業務をイメージできるよう、一般的な言葉へ言い換えて書いてください。</p>
+
+<h3>2. 給与や労働条件が不透明</h3>
+
+<p>「月給20万〜50万円」のように幅が広すぎる提示は、求職者から「どうせ最低額の20万円だろう」と受け取られます。上限額に魅力があっても、昇給の基準や根拠が見えなければ期待は持てません。</p>
+
+<p>また、固定残業代の金額や時間数、実際の平均残業時間が書かれていないケースも目立ちます。年間休日数や有給休暇の取得状況まで曖昧だと、ブラック企業ではないかと警戒されるでしょう。</p>
+
+<p>待遇面は生活に関わるからこそ、隠し事があるように映ると、そのまま読み飛ばされてしまいます。実態どおりの数字を、ごまかさずに書いてください。</p>
+
+<h3>3. 根拠のない決まり文句が並んでいる</h3>
+
+<p>「アットホームな職場」「やりがいがあります」「成長できる環境」といった決まり文句は、具体例がないとかえって不信感を持たれます。どの会社でも書ける抽象的なフレーズばかり並ぶと、読み手は「本当の魅力がないのでは」と疑います。</p>
+
+<p>たとえば「アットホーム」と伝えるなら、チームで昼食をとる習慣や相談しやすい仕組みなど、日常の風景を示すべきでしょう。「成長できる」と書く場合も、研修カリキュラムや資格取得の支援策などの事実を添えてみてください。</p>
+
+<p>裏付けとなるエピソードや実績を盛り込むことで、初めて文章に説得力が生まれます。</p>
+
+<h3>4. 会社が求めることばかりで、応募するメリットがない</h3>
+
+<p>必須要件を並べすぎたり、「未経験歓迎」と謳いながら実務経験を求めたりすると、応募できる人は極端に減ります。ハードルが高いうえに矛盾があると、求職者はエントリー自体を諦めてしまうでしょう。</p>
+
+<p>また、採用側の要望ばかりで「ここで働くメリット」が書かれていないケースも少なくありません。他社と似たような条件や文言が並ぶだけでは、どうしても知名度や給与水準が高い企業へ人材が流れてしまいます。</p>
+
+<p>読み手に選ばれるためには、求める人物像を厳選したうえで、入社後に身につくスキルや働きやすさなど、自社ならではの強みを伝える工夫が必要です。</p>
+
+<h3>5. 応募・選考のハードルが分かりにくい</h3>
+
+<p>選考回数やオンライン面接の可否、入社時期の目安が書かれていない求人票は少なくありません。見通しが立たないと、求職者はスケジュールを組みづらく応募をためらいます。</p>
+
+<p>また、「まずは話を聞いてみたい」と考える層に対し、最初から職務経歴書の提出を求めるケースも目立ちます。こうした高い障壁が、せっかくの興味を削いでしまうでしょう。</p>
+
+<h2>求人票をAI（ChatGPT）で作るときに貼ってよい情報と、学習に使わない設定</h2>
+
+<p>マネーフォワードの2026年7月調査では、AI未導入者の43.7%が生成内容の正確さを、26.0%が情報漏洩を懸念していました。誤りのリスクは公開前の確認で防げるため、ここでは情報管理の工夫を押さえましょう。</p>
+
+<p>公開前提の募集条件なら、ChatGPTへ入力しても問題ありません。ただし、応募者名や社員の給与、非公開の社内事情は避けるべきです。</p>
+
+<p>さらに、設定の「データコントロール」から「モデル改善に協力する」をオフにすれば、会話は学習に使われません。私も録画時にこの項目を切り替えました。</p>
+
+<p>調査の詳細は、以下の参考データをご覧ください。</p>
+
+<p>参考：<a href="https://biz.moneyforward.com/employee/topics/17392" target="_blank" rel="noopener">マネーフォワード｜人事労務の業務とAIに関する調査</a></p>
+
+<h2>ChatGPT無料版で求人票を作成する3つの手順</h2>
+
+<p>※実際の操作画面を見ながら確認したい方は、以下の動画でも同じ流れを解説しています。</p>
+
+<div class="video"><iframe src="https://www.youtube.com/embed/siV5jfQk_Q8" title="YouTube動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+<p>今回使う題材は、金属部品を加工する架空の会社が、ルート営業を1名募集する際のメモです。現場の課長から人事へ届いた箇条書きという設定で、そのまま入力したときの反応を確かめます。</p>
+
+<p>AIが表現をどう処理するかを見るため、「20代〜30代の若手希望」や「営業マン」といった文言をあえて残しました。実務でも社内から届く要望には、募集要項へ載せにくい言葉が混ざりがちでしょう。</p>
+
+<p>作成は3つのステップに分けて進めます。依頼文①②③をひとつのチャット画面へ1つずつ順番に送り、やり取りを重ねて下書きを仕上げます。</p>
+
+<pre class="prompt"><code>【募集要項メモ】※架空の会社です
+・会社：株式会社サンプル精工（金属部品の加工、社員45名）
+・職種：ルート営業の営業マン 1名
+・年齢：20代〜30代の若手希望
+・仕事：既存の取引先（約30社）への訪問、見積書の作成、工場との納期の調整。新規開拓はほぼなし
+・経験：営業経験があれば尚可。未経験可
+・必須：普通自動車免許（AT限定可）
+・雇用形態：正社員（試用期間3か月）
+・給与：月給24万〜30万円（経験による）、賞与 年2回
+・勤務時間：8:30〜17:30（休憩60分）、残業は月10時間程度
+・休日：土日祝（会社カレンダーにより年に数回、土曜出勤あり）、年間休日120日
+・勤務地：本社（〇〇県〇〇市）、転勤なし
+・その他：社用車あり、直行直帰可</code></pre>
+
+<h3>【依頼文①】見出しと「要確認」の入った下書きを作る</h3>
+
+<p>ChatGPTの新しいチャットに募集要項のメモを貼り、改行して依頼文①を続けて送ります。</p>
+
+<pre class="prompt"><code>上の募集要項をもとに、求人サイトに載せる求人票の下書きを作ってください。
+見出しは「仕事内容」「応募資格」「給与」「勤務時間・休日」「勤務地」「待遇・福利厚生」「この仕事の魅力」にしてください。
+募集要項に書いていないことは書き足さず、足りない情報は【要確認】と書いてください。</code></pre>
+
+<p>見出しを先に指定したのは、「仕事内容」や「応募資格」を求人サイトの入力欄へそのまま移すためです。実際に、頼んだ項目どおりに分かれた下書きが返ってきました。</p>
+
+<p>もう1つの工夫は、書いていない内容を足さず【要確認】と記す指示です。この一文を加えれば、AIが足りない条件を勝手に作らず空欄として残してくれます。ChatGPTも出力の前置きで、「記載されていない情報は追加せず、確認が必要な箇所には【要確認】を付けています」と明記していました。</p>
+
+<h3>【依頼文②】応募する人の目線から直す</h3>
+
+<p>私が求人票でいちばん大事にしているのは、いかに応募者が「話を聞いてみたい」と思うように書くかです。そこで2つ目の手順では、ほかの業種から営業職への転職を考えている人の目線で下書きを読んでもらい、直した求人票を出してもらいます。</p>
+
+<pre class="prompt"><code>この求人票を、ほかの業種から営業職への転職を考えている人の目線で読んでください。
+わかりにくい言葉と、読んで不安になる所を挙げてから、直した求人票を出してください。</code></pre>
+
+<p>AIはまず「ルート営業」などの言葉をわかりやすく言い換えた表を提示しました。続けて教育やノルマへの不安を挙げ、「未経験者を受け入れる体制が見えない」と指摘しています。</p>
+
+<p>修正後の文章で際立つのは冒頭の変化です。当初は自社の事業説明から始まっていましたが、改訂版では読み手の気持ちに寄り添う導入へ変わりました。</p>
+
+<p>「『営業職に挑戦してみたい』『新しいお客様を探し続ける営業より、人との関係を大切にする仕事がしたい』そんな方に向けた募集です。」と、読む人の気持ちから入っています。</p>
+
+<figure><img loading="lazy" width="1640" height="430" src="img/opening-before-after.webp" alt="左が1つ目の下書き、右が依頼文②で直した求人票の書き出し"></figure>
+
+<h3>【依頼文③】書き足しと「要確認」を表にし、空欄を人事が埋める</h3>
+
+<p>最初のメモと修正後の求人票を比較し、元の情報にない文章を表へまとめさせます。</p>
+
+<pre class="prompt"><code>最初の募集要項と、直した求人票を比べてください。
+募集要項に書いていない内容が足されている所を、「足された文」「募集要項の該当箇所」の2列の表にしてください。</code></pre>
+
+<p>出力された表には、AIの追記に加えて【要確認】の項目も並びました。研修や同行期間、ノルマの有無、訪問件数・エリア、給与目安や福利厚生などが挙げられています。</p>
+
+<p>表は、空欄を埋める前に作るのが鉄則です。先に条件を書き込むと、人事が足した事実まで「メモにない文」として混ざってしまいます。録画でも、実際に空欄を残したまま依頼文を送りました。</p>
+
+<p>【要確認】の箇所は、社内に聞いて埋めていきます。研修や同行の期間、ノルマの有無は、手順2でAIが挙げた不安にそのまま答える項目です。こうした空欄を埋めると、「どんな仕事をして」「どんなメリットがあるか」も具体的に伝わります。</p>
+
+<figure><img loading="lazy" width="810" height="450" src="img/added-text-table.webp" alt="依頼文③の答え。メモにない文が表になった"></figure>
+
+<h2>AIで作成した求人票を公開する前に、人事が確かめる4つのこと</h2>
+
+<p>AIが整えた求人票は、そのまま公開してはいけません。文章がどれだけ自然に見えても、元のメモにない記述や、法律に反する文言が混ざるおそれがあるためです。まず1つ目は、AIによる書き換えを、比較表と人の目で見つけ出す作業です。残る2〜4つ目は法令に関わるため、厚生労働省の公式資料を基準に精査してください。</p>
+
+<h3>1. 書き足しは現場に確かめ、言い換えはメモの言葉に戻す</h3>
+
+<p>手順3の表には、「製品の価格を確認し、見積書を作成します」「注文から納品までをサポートする仕事です」などが、書き足された文として並びました。実態と異なる記述が混ざるおそれがあるため、現場の課長へ事実を確認し、裏付けのない文は削ります。</p>
+
+<p>一方、言い換えは表から漏れていました。メモの「未経験可」は、下書きでは「未経験歓迎」や「営業未経験OK」に変わったのに、表には出ませんでした。最後は下書きとメモを人の目で見比べます。</p>
+
+<p>見つけた「未経験歓迎」「営業未経験OK」といった言い換えは、メモの「未経験可」に戻しましょう。もしそのまま載せるなら、受け入れ体制を現場に確かめてから書くべきです。なお、メモに書かれていた年齢の条件や「営業マン」は、法令に関わるためメモの表現には戻さず、別に直します。</p>
+
+<h3>2. 「20代〜30代」のような年齢を限る書き方を消す</h3>
+
+<p>AIは、1つ目の下書きの最後に「『20代〜30代希望』という年齢条件は、そのまま求人票の応募制限として掲載できるとは限りません。」と注意を書きました。それでも応募資格の「20代〜30代の若手人材を希望しています。」の行は残り（【要確認】の印は付いていた）、修正版でも年齢の行は消えませんでした。該当する行は、【要確認】の印ごと削除しましょう。</p>
+
+<figure><img loading="lazy" width="810" height="414" src="img/age-line-and-ai-note.webp" alt="1つ目の下書き。応募資格に年齢の行が残り（上）、下書きの最後には年齢の条件への注意が書かれていた（下）"></figure>
+
+<p>労働施策総合推進法（第9条）は、募集・採用時の年齢制限を原則禁止しています。年齢不問と書いても、実際には年齢を理由に断れば違法です。また、「20代が主役の会社です」といった表現も、特定の年代を優先するとの誤解を生まないように配慮が求められます。</p>
+
+<p>なお、年齢制限が認められる例外条件は、厚生労働省の資料で確認してください。</p>
+
+<p>参考：<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/topics/tp070831-1.html" target="_blank" rel="noopener">募集・採用における年齢制限禁止について（厚生労働省）</a>／<a href="https://www.mhlw.go.jp/qa/koyou/kinshi/qa.html" target="_blank" rel="noopener">労働者の募集及び採用における年齢制限禁止の義務化に係るQ&amp;A（厚生労働省）</a></p>
+
+<h3>3. 「営業マン」のような男女どちらかを表す職種名を直す</h3>
+
+<p>男女雇用機会均等法第5条は、募集・採用で、性別にかかわりなく均等な機会を与えるよう定めています。厚生労働省の指針でも、男女どちらかを表す職種名や「男性歓迎」「女性向き」といった表記は、原則禁止です。「営業マン」という表記も「男女のいずれかを表す職種の名称」に当たると私は考えています。</p>
+
+<p>今回、AIはメモの「営業マン」を「ルート営業スタッフ」へ書き換えました。しかし、AIが毎回修正してくれるとは限りません。公開前には人の目で確かめ、性別が偏る言葉が残っていれば、男女を問わない名称に整えてください。</p>
+
+<p>参考：<a href="https://www.mhlw.go.jp/web/t_doc?dataId=00004320&amp;dataType=0&amp;pageNo=1" target="_blank" rel="noopener">労働者に対する性別を理由とする差別の禁止等に関する規定に定める事項に関し、事業主が適切に対処するための指針（厚生労働省）</a></p>
+
+<h3>4. 仕事の中身と勤務地の「変更の範囲」を書き足す</h3>
+
+<p>2024年4月1日の職業安定法施行規則の改正で、募集時の労働条件に「従事すべき業務の変更の範囲」と「就業の場所の変更の範囲」が加わりました。有期労働契約なら、通算契約期間や更新回数の上限を含む更新基準も明記が必要です。</p>
+
+<p>今回のメモには記載がなく、出力された3つの求人票にも入りませんでした。AIは元の情報にない条件を補えないため、他の空欄とは別に、人事が自分で書き足してください。</p>
+
+<p>実務では、業務内容と就業場所を「（雇入れ直後）」「（変更の範囲）」に分けて並べ、中身は会社が決めます。具体的な書き方や記載例は、厚生労働省の公式資料を参考にしてください。</p>
+
+<p>参考：<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/haken-shoukai/r0604anteisokukaisei1.html" target="_blank" rel="noopener">職業安定法施行規則改正｜労働条件明示等（厚生労働省）</a></p>
+
+<h2>求人票の作成にAIを取り入れたいときの相談先</h2>
+
+<p>依頼文①②で下書きを整え、依頼文③の表をもとに「要確認」の空欄を埋め、公開前に4項目を確かめれば、ChatGPTの無料版でも求人票の作成は可能です。人事が手をかけて直すほど、応募者が「話を聞いてみたい」と思える内容に近づいていきます。</p>
+
+<p>こうした実務を社内で身につけたい企業様向けに、AI研修「人事・採用×AI」では、求人票を題材にした演習を用意しました。AIで原案を作り、求める人材に伝わるか、自社の実態と合っているかを精査して、改善前後を比較する実践形式です。</p>
+
+<p>カリキュラムの詳細は、<a href="../../training/index.html">AI研修のページ</a>で紹介しています。自社の採用や人事業務でAIをどう使うかを相談したい方は、<a href="https://docs.google.com/forms/d/e/1FAIpQLSe7q2_hIjnWbo7L6vINcAHowhrDMNCbb0qg3G1tJ8zzM8eirQ/viewform?usp=dialog" target="_blank" rel="noopener">30分の無料相談</a>からお申し込みください。</p>
+    </div>
+    <aside class="author-box">
+  <img src="../../images/matsuo.webp" alt="松尾隆弘" width="96" height="96">
+  <div>
+    <p class="author-name">この記事を書いた人<strong>松尾隆弘（オフィスマツオ）</strong></p>
+    <p>人事×AI活用アドバイザー。人事歴30年、結婚式場・ホテル・小売で人事責任者を務め、1,000人以上の面接に携わりました。人事専門ライターとして人事・採用の専門記事を執筆してきた経験をもとに、今は中小企業向けのAI研修・AI導入支援を行っています。</p>
+    <a class="btn-sm" href="../../index.html">プロフィールを見る</a>
+  </div>
+</aside>
+  </div>
+
+  <section class="post-cta">
+  <p class="post-cta-ttl">採用・人事やAI活用についてのご相談を受け付けています。</p>
+  <p>AI研修、AI導入支援、採用支援、記事の執筆・編集など、まずは30分の無料相談からお気軽にどうぞ。</p>
+  <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe7q2_hIjnWbo7L6vINcAHowhrDMNCbb0qg3G1tJ8zzM8eirQ/viewform?usp=dialog" target="_blank" rel="noopener">ご相談はこちら</a>
+  <p class="post-cta-more"><a href="../../training/index.html">AI研修を見る</a><a href="../../support/index.html">AI導入支援を見る</a></p>
+</section>
+</main>
+
+<footer>
+  <p class="footer-links"><a href="../../index.html">プロフィール</a><a href="../../training/index.html">AI研修</a><a href="../../support/index.html">AI導入支援</a><a href="../../services/index.html">サービスと料金</a><a href="../../privacy/index.html">プライバシーポリシー</a></p>
+  <p class="footer-sns" aria-label="SNS"><a href="https://www.youtube.com/@matsuo03" target="_blank" rel="noopener">YouTube</a></p>
+  <p>拠点：<a href="../../training/fukuoka/index.html">福岡県宗像市</a>。研修はオンラインを基本としています。福岡県内の企業様は、対面での実施も可能です。</p>
+  <p>&copy; オフィスマツオ 松尾隆弘</p>
+</footer>
+
+</body>
+</html>

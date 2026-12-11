@@ -530,3 +530,21 @@ section.block.works-page { padding-top: 0; }
   .case-facts { grid-template-columns: 1fr; gap: 4px; }
   .case-facts dd { margin-bottom: 12px; }
 }
+
+/* 人事×AIのコラム（トップの区切り）2026-12-12 */
+#column .column-lead { margin: 0 0 32px; color: var(--muted); }
+.column-card { display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: var(--ink); text-decoration: none; transition: transform .2s; }
+.column-card:hover { transform: translateY(-3px); }
+.column-card-thumb img { display: block; width: 100%; height: auto; }
+.column-card-body { display: block; padding: 18px 24px 18px 0; }
+.column-card-title { display: block; font-weight: 700; font-size: 17px; line-height: 1.7; }
+.column-card-desc { display: block; margin-top: 8px; font-size: 14.5px; line-height: 1.8; color: var(--muted); }
+#column .column-more { margin-top: 32px; }
+@media (max-width: 860px) {
+  .column-card { grid-template-columns: 1fr; gap: 0; }
+  .column-card-body { padding: 16px 20px 20px; }
+}
+/* トップのメニューにコラムを足したため、PCの幅が狭いときは間を詰めて1行に収める */
+@media (min-width: 861px) and (max-width: 1080px) {
+  .site-header .nav { gap: 16px; }
+}
