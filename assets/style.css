@@ -261,7 +261,7 @@ section.alt .plan { background: var(--bg); }
 .more-links a { text-decoration: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 10px 20px; font-size: 15px; font-weight: 500; }
 .more-links a:hover { border-color: var(--navy); }
 .footer-links { margin: 0 0 6px; }
-.footer-links a { color: var(--muted); margin: 0 10px; }
+.footer-links a { color: var(--muted); margin: 0 10px; display: inline-block; }
 /* フッターのSNS（全ページ共通・2026-12-11） */
 .footer-sns { margin: 0 0 6px; }
 .footer-sns a { color: var(--muted); margin: 0 10px; display: inline-block; }
