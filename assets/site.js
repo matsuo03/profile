@@ -21,20 +21,21 @@
       var spot = document.createElement("div");
       box.appendChild(spot);
       link.replaceWith(box);
-      loadYouTubeApi(function () { playWithoutCaptions(spot, link.dataset.yt); },
-                     function () { spot.replaceWith(plainIframe(link.dataset.yt)); });
+      var title = link.dataset.title || "松尾隆弘の自己紹介動画";
+      loadYouTubeApi(function () { playWithoutCaptions(spot, link.dataset.yt, title); },
+                     function () { spot.replaceWith(plainIframe(link.dataset.yt, title)); });
     });
   });
 
   // 動画には字幕を焼き込んであるので、YouTubeの自動字幕は「字幕なし」にする（二重に出るのを防ぐ）
-  function playWithoutCaptions(spot, id) {
+  function playWithoutCaptions(spot, id, title) {
     var off = function (e) { e.target.setOption("captions", "track", {}); };
     new YT.Player(spot, {
       host: "https://www.youtube-nocookie.com",
       videoId: id,
       playerVars: { autoplay: 1, rel: 0, playsinline: 1 },
       events: {
-        onReady: function (e) { e.target.getIframe().title = "松尾隆弘の自己紹介動画"; e.target.playVideo(); },
+        onReady: function (e) { e.target.getIframe().title = title; e.target.playVideo(); },
         onApiChange: off,
         onStateChange: function (e) { if (e.data === YT.PlayerState.PLAYING) off(e); }
       }
@@ -52,10 +53,10 @@
   }
 
   // 読み込めなかったときは、ふつうの埋め込みで再生する
-  function plainIframe(id) {
+  function plainIframe(id, title) {
     var iframe = document.createElement("iframe");
     iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
-    iframe.title = "松尾隆弘の自己紹介動画";
+    iframe.title = title;
     iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     iframe.allowFullscreen = true;
     return iframe;
