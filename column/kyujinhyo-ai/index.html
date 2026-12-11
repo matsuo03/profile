@@ -36,8 +36,13 @@
 .post-body pre.prompt { margin: 0 0 1.6em; padding: 16px 18px; background: #f4f1ea; border: 1px solid var(--line); border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
 .post-body pre.prompt code { font-family: inherit; font-size: 15px; line-height: 1.8; }
 .post-body figure img { width: 100%; }
-/* このページだけ：関連記事の欄がないため、相談の枠の下に余白をとる */
-.post-cta { margin-bottom: 80px; }
+/* このページだけ：画像2（直す前と直した後）は、スマホの幅のとき、中の文字が約13pxで読める大きさにし、画像だけを横にずらして見る形にする */
+@media (max-width: 600px) {
+  .post-body .fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .post-body .fig-scroll img { width: 600px; max-width: none; }
+}
+/* このページだけ：本文の後ろに関連記事・相談の枠がないため、著者の枠の下に余白をとる */
+.post-wrap { padding-bottom: 80px; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "求人票をAI（ChatGPT）で作る手順｜依頼文3つと人事が確かめる4つのこと", "description": "求人票の下書きは、ChatGPTの無料版に募集要項のメモと依頼文3つを貼れば作れます。ただし、AIが年齢の条件を本文に残した例もありました。人事30年の筆者が実際の画面で、作る手順と公開前に人事が確かめる4つのことを紹介します。", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "image": "https://profile.matsuo03.com/column/kyujinhyo-ai/img/eyecatch.webp", "author": {"@type": "Person", "name": "松尾隆弘", "url": "https://profile.matsuo03.com/"}, "publisher": {"@type": "Organization", "name": "オフィスマツオ", "url": "https://profile.matsuo03.com/"}, "mainEntityOfPage": "https://profile.matsuo03.com/column/kyujinhyo-ai/"}</script>
 </head>
@@ -51,6 +56,7 @@
       <a href="../../training/index.html">AI研修</a>
       <a href="../../support/index.html">導入支援</a>
       <a href="../../services/index.html">サービスと料金</a>
+      <a href="../../column/index.html">コラム</a>
       <a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSe7q2_hIjnWbo7L6vINcAHowhrDMNCbb0qg3G1tJ8zzM8eirQ/viewform?usp=dialog" target="_blank" rel="noopener">無料相談</a>
     </nav>
   </div>
@@ -186,7 +192,7 @@
 
 <p>「『営業職に挑戦してみたい』『新しいお客様を探し続ける営業より、人との関係を大切にする仕事がしたい』そんな方に向けた募集です。」と、読む人の気持ちから入っています。</p>
 
-<figure><img loading="lazy" width="1640" height="430" src="img/opening-before-after.webp" alt="左が1つ目の下書き、右が依頼文②で直した求人票の書き出し"></figure>
+<figure><div class="fig-scroll"><img loading="lazy" width="692" height="400" src="img/opening-before-after.webp" alt="上が1つ目の下書き、下が依頼文②で直した求人票の書き出し"></div><figcaption>上が1つ目の下書き、下が依頼文②で直した求人票の書き出し</figcaption></figure>
 
 <h3>【依頼文③】書き足しと「要確認」を表にし、空欄を人事が埋める</h3>
 
@@ -201,7 +207,7 @@
 
 <p>【要確認】の箇所は、社内に聞いて埋めていきます。研修や同行の期間、ノルマの有無は、手順2でAIが挙げた不安にそのまま答える項目です。こうした空欄を埋めると、「どんな仕事をして」「どんなメリットがあるか」も具体的に伝わります。</p>
 
-<figure><img loading="lazy" width="810" height="450" src="img/added-text-table.webp" alt="依頼文③の答え。メモにない文が表になった"></figure>
+<figure><img loading="lazy" width="810" height="450" src="img/added-text-table.webp" alt="依頼文③の答え。メモにない文が表になった"><figcaption>依頼文③の答え。メモにない文が表になった</figcaption></figure>
 
 <h2>AIで作成した求人票を公開する前に、人事が確かめる4つのこと</h2>
 
@@ -219,7 +225,7 @@
 
 <p>AIは、1つ目の下書きの最後に「『20代〜30代希望』という年齢条件は、そのまま求人票の応募制限として掲載できるとは限りません。」と注意を書きました。それでも応募資格の「20代〜30代の若手人材を希望しています。」の行は残り（【要確認】の印は付いていた）、修正版でも年齢の行は消えませんでした。該当する行は、【要確認】の印ごと削除しましょう。</p>
 
-<figure><img loading="lazy" width="810" height="414" src="img/age-line-and-ai-note.webp" alt="1つ目の下書き。応募資格に年齢の行が残り（上）、下書きの最後には年齢の条件への注意が書かれていた（下）"></figure>
+<figure><img loading="lazy" width="810" height="414" src="img/age-line-and-ai-note.webp" alt="1つ目の下書き。応募資格に年齢の行が残り（上）、下書きの最後には年齢の条件への注意が書かれていた（下）"><figcaption>1つ目の下書き。応募資格に年齢の行が残り（上）、下書きの最後には年齢の条件への注意が書かれていた（下）</figcaption></figure>
 
 <p>労働施策総合推進法（第9条）は、募集・採用時の年齢制限を原則禁止しています。年齢不問と書いても、実際には年齢を理由に断れば違法です。また、「20代が主役の会社です」といった表現も、特定の年代を優先するとの誤解を生まないように配慮が求められます。</p>
 
@@ -263,16 +269,10 @@
 </aside>
   </div>
 
-  <section class="post-cta">
-  <p class="post-cta-ttl">採用・人事やAI活用についてのご相談を受け付けています。</p>
-  <p>AI研修、AI導入支援、採用支援、記事の執筆・編集など、まずは30分の無料相談からお気軽にどうぞ。</p>
-  <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe7q2_hIjnWbo7L6vINcAHowhrDMNCbb0qg3G1tJ8zzM8eirQ/viewform?usp=dialog" target="_blank" rel="noopener">ご相談はこちら</a>
-  <p class="post-cta-more"><a href="../../training/index.html">AI研修を見る</a><a href="../../support/index.html">AI導入支援を見る</a></p>
-</section>
 </main>
 
 <footer>
-  <p class="footer-links"><a href="../../index.html">プロフィール</a><a href="../../training/index.html">AI研修</a><a href="../../support/index.html">AI導入支援</a><a href="../../services/index.html">サービスと料金</a><a href="../../privacy/index.html">プライバシーポリシー</a></p>
+  <p class="footer-links"><a href="../../index.html">プロフィール</a><a href="../../training/index.html">AI研修</a><a href="../../support/index.html">AI導入支援</a><a href="../../services/index.html">サービスと料金</a><a href="../../column/index.html">コラム</a><a href="../../privacy/index.html">プライバシーポリシー</a></p>
   <p class="footer-sns" aria-label="SNS"><a href="https://www.youtube.com/@matsuo03" target="_blank" rel="noopener">YouTube</a></p>
   <p>拠点：<a href="../../training/fukuoka/index.html">福岡県宗像市</a>。研修はオンラインを基本としています。福岡県内の企業様は、対面での実施も可能です。</p>
   <p>&copy; オフィスマツオ 松尾隆弘</p>
