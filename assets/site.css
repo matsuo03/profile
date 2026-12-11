@@ -529,7 +529,3 @@ section.block.works-page { padding-top: 0; }
   .case-facts { grid-template-columns: 1fr; gap: 4px; }
   .case-facts dd { margin-bottom: 12px; }
 }
-/* 下書きの印（公開前に消す） */
-.draft-note { background: #fff4c2; border-bottom: 1px solid #e6cf6a; }
-.draft-note p { margin: 0; padding: 12px 0; font-size: 14px; line-height: 1.7; }
-mark.flag { background: #fff4c2; color: #7a4b00; font-weight: 700; padding: 0 4px; border-radius: 4px; }
