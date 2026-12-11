@@ -520,6 +520,7 @@ section.block.works-page { padding-top: 0; }
 .case-facts dd p:last-child { margin-bottom: 0; }
 .case-prompt { white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.8; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 0 0 1em; }
 .case-note { font-size: 15px; line-height: 1.9; margin: 0 0 12px; }
+.cases-foot { margin: 56px 0 0; padding-top: 40px; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.9; color: var(--navy); font-weight: 700; text-wrap: pretty; }
 @media (max-width: 560px) {
   .case-facts { grid-template-columns: 1fr; gap: 4px; }
   .case-facts dd { margin-bottom: 12px; }
