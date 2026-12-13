@@ -42,6 +42,17 @@
 .post-wrap { padding-bottom: 80px; }
 /* 題名は「｜」の後ろで改行する。スマホの幅では、改行すると前半が不自然な所で折り返すため、改行しない */
 @media (max-width: 600px) { .post-title br { display: none; } }
+/* 関連記事のバナー（relcard）：マウスを乗せたとき浮き上がる効果 */
+.relcard:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 22px rgba(0,0,0,0.13),0 0 0 1px #2f6df6;
+}
+.relcard:hover .relcard__img{transform:scale(1.06)}
+/* 関連記事のバナー：スマホの幅では画像を上に置き、アイキャッチ全体（1200:630）を見せる */
+@media (max-width: 600px) {
+  .relcard { flex-direction: column !important; }
+  .relcard > div:first-child { flex: none !important; width: 100%; max-width: none !important; min-height: 0 !important; aspect-ratio: 1200 / 630; }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "採用AIのメリット3つと注意点｜元人事が導入4ステップを解説", "description": "採用AIは、AIに任せる作業と人が決める判断を分けて使えば、作業時間を減らしながら選考の質を保つ助けになります。人事30年の筆者が、メリット3つとデメリット、使える場面、導入の4ステップ、AIの文面で確かめる点と個人情報の注意点を解説します。", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "image": "https://profile.matsuo03.com/column/saiyo-ai/img/eyecatch.webp", "author": {"@type": "Person", "name": "松尾隆弘", "url": "https://profile.matsuo03.com/"}, "publisher": {"@type": "Organization", "name": "オフィスマツオ", "url": "https://profile.matsuo03.com/"}, "mainEntityOfPage": "https://profile.matsuo03.com/column/saiyo-ai/"}</script>
 </head>
@@ -184,7 +195,16 @@
 
 <p>スカウト文も、候補者の経歴に合わせて文面を変えやすいため、一人ひとりに合った声かけを考える時間を取りやすくなります。ただし、求人票の条件が相場と合っていない、自社の強みを言葉にできていない状態では、AIを使っても応募は増えません。</p>
 
-<p>なお、求人票をAIで作る手順や依頼文を詳しく知りたい方は、関連記事「<a href="../kyujinhyo-ai/index.html">求人票をAI（ChatGPT）で作る手順｜依頼文3つと人事が確かめる4つのこと</a>」も読んでみてください。</p>
+<p>なお、求人票をAIで作る手順や依頼文を詳しく知りたい方は、関連記事「求人票をAI（ChatGPT）で作る手順｜依頼文3つと人事が確かめる4つのこと」も読んでみてください。</p>
+
+<a href="../kyujinhyo-ai/index.html" class="relcard" style="display:flex;align-items:stretch;margin:28px 0;border:1px solid #e2e5ea;border-radius:10px;background-color:#ffffff;overflow:hidden;text-decoration:none;color:#1a1a1a;transition:transform 0.25s ease,box-shadow 0.25s ease,border-color 0.25s ease;">
+  <div style="flex:0 0 34%;max-width:220px;min-height:120px;background-color:#eef1f5;position:relative;overflow:hidden;"><img src="../kyujinhyo-ai/img/eyecatch.webp" alt="" loading="lazy" decoding="async" class="relcard__img" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;margin:0;transition:transform 0.5s ease;"></div>
+  <div style="flex:1 1 auto;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;">
+    <span style="display:inline-block;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:0.06em;color:#2f6df6;background-color:#eaf1ff;padding:3px 9px;border-radius:99px;line-height:1.4;">あわせて読みたい</span>
+    <span style="font-size:16px;font-weight:700;line-height:1.55;color:#1a1a1a;">求人票をAI（ChatGPT）で作る手順｜依頼文3つと人事が確かめる4つのこと</span>
+    <span style="font-size:12px;color:#8a919b;">profile.matsuo03.com</span>
+  </div>
+</a>
 
 <h3>面接で聞く質問の案を出すとき</h3>
 
@@ -306,40 +326,21 @@
 
 <h2>採用AIに関するよくある質問</h2>
 
-<p>採用AIの導入を考えるときに、人事担当者から出やすい疑問を3つ取り上げます。法律の扱い、不採用の判断、AIに置き換わる仕事について、資料と調査に沿って答えました。社内で説明するときや、応募者から聞かれたときの準備にも使ってください。</p>
+<p>採用AIの導入を考える人事担当者から出やすい疑問を3つ取り上げ、資料と調査に沿って答えます。</p>
 
 <h3>AIで面接をするのは違法ですか？</h3>
 
-<p>AIで面接をすること自体を禁止する法律はありません。ただし、運用では職業安定法と個人情報保護法のルールを守らなければなりません。</p>
-
-<p>個人情報保護法（第17条・第21条）により、応募者の個人情報は利用目的をできる限り特定し、取得するときに本人へ通知または公表する必要があります。職業安定法（第5条の5）も、求職者の個人情報は業務の目的の範囲内で、目的を明らかにして集め、使うよう定めています。</p>
-
-<p>利用目的を特定して通知・公表していれば、AIを使うこと自体に一律で同意が要るわけではありません。ただし、次の4つの場合は原則として本人の同意が要ります。</p>
-
-<ul>
-<li>本人以外から情報を集める場合（SNSの調査やリファレンスチェックなど）</li>
-<li>病歴や信条などの要配慮個人情報を取得する場合</li>
-<li>データを第三者やグループ会社に提供する場合</li>
-<li>外部のAIサービスが入れたデータを委託の範囲外に使う場合</li>
-</ul>
+<p>AIで面接をすること自体を禁止する法律はありません。ただし、職業安定法（第5条の5）と個人情報保護法（第17条・第21条）により、応募者の個人情報は利用目的をできる限り特定して本人へ通知または公表し、その目的の範囲内で集めて使う必要があります。なお、本人以外から情報を集める場合や、病歴や信条などの要配慮個人情報を取得する場合は、原則として本人の同意が要ります。</p>
 
 <p>参考：<a href="https://laws.e-gov.go.jp/law/322AC0000000141" target="_blank" rel="noopener">職業安定法（e-Gov法令検索）</a>／<a href="https://laws.e-gov.go.jp/law/415AC0000000057" target="_blank" rel="noopener">個人情報の保護に関する法律（e-Gov法令検索）</a></p>
 
 <h3>AIの評価だけで不採用を決めてもいいですか？</h3>
 
-<p>AIの評価だけで不採用を確定させるべきではないと私は考えています。AIの判定だけで自動的に「お見送り」を決めると、なぜ不採用にしたのかを会社として説明できなくなるからです。</p>
-
-<p>AIのスコアや書類の一次スクリーニングは、判断の材料としては役に立ちます。それでも、合否のボーダーラインにいる候補者には、人が書類や面接の記録に目を通してから判断しましょう。言葉と表情の「ズレ」や、突っ込まれたときの誠実さのように、AIの評価だけでは見えないものもあります。</p>
-
-<p>経団連の報告書も、合否を確定させる場面の例として、「AIが判定した理由を把握したうえで、人間が責任をもって最終的に意思決定」することを示しています。対応の例には「AIの結果のみで不利益な処遇を決定しない」も挙げられました。</p>
+<p>AIの評価だけで不採用を確定させるべきではないと私は考えています。AIの判定だけで自動的に「お見送り」を決めると、なぜ不採用にしたのかを会社として説明できなくなるからです。経団連の報告書も、対応の例として「AIの結果のみで不利益な処遇を決定しない」ことを挙げています。</p>
 
 <h3>AIに奪われる採用業務はありますか？</h3>
 
-<p>日程調整や書類の一次の仕分けなどの定型の作業を、AIに任せたいと考える会社は多くあります。一方、候補者の動機づけや最終の見極めなど人が受け持つ仕事は、AIが入るほど価値が増していくと私は見ています。</p>
-
-<p>たとえば、bgrass株式会社が商談した118社をまとめた調べでは、AIに任せたい業務の1位は「日程調整」の49%でした。ところが、日程調整をAIで回している企業は0社です（bgrass株式会社調べ）。任せたい作業と実際に任せている作業には、まだ開きがあります。</p>
-
-<p>SHIFT AIの調査（2026年5月・採用担当者503名）では、AIでは代わりが利かないと考える業務の1位が「採用基準・評価軸の設計」の30.0%でした（SHIFT AI調べ）。作業をAIに任せて基準づくりや候補者との対話に時間を使うほど、人事の役割は事務作業から採用の戦略を考える仕事へ移っていくと私は考えています。</p>
+<p>日程調整や書類の一次の仕分けなどの定型の作業は、AIに任せたいと考える会社が多くあります。bgrass株式会社が商談した118社をまとめた調べでも、AIに任せたい業務の1位は「日程調整」の49%でした（bgrass株式会社調べ）。一方、候補者の動機づけや最終の見極めなど人が受け持つ仕事は、AIが入るほど価値が増していくと私は見ています。</p>
 
 <h2>まとめ：採用AIで効率と質を両立しよう</h2>
 

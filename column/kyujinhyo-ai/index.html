@@ -45,6 +45,17 @@
 .post-wrap { padding-bottom: 80px; }
 /* 題名は「｜」の後ろで改行する。スマホの幅では、改行すると前半が不自然な所で折り返すため、改行しない */
 @media (max-width: 600px) { .post-title br { display: none; } }
+/* 関連記事のバナー（relcard）：マウスを乗せたとき浮き上がる効果 */
+.relcard:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 22px rgba(0,0,0,0.13),0 0 0 1px #2f6df6;
+}
+.relcard:hover .relcard__img{transform:scale(1.06)}
+/* 関連記事のバナー：スマホの幅では画像を上に置き、アイキャッチ全体（1200:630）を見せる */
+@media (max-width: 600px) {
+  .relcard { flex-direction: column !important; }
+  .relcard > div:first-child { flex: none !important; width: 100%; max-width: none !important; min-height: 0 !important; aspect-ratio: 1200 / 630; }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "求人票をAI（ChatGPT）で作る手順｜依頼文3つと人事が確かめる4つのこと", "description": "求人票の下書きは、ChatGPTの無料版に募集要項のメモと依頼文3つを貼れば作れます。ただし、AIが年齢の条件を本文に残した例もありました。人事30年の筆者が実際の画面で、作る手順と公開前に人事が確かめる4つのことを紹介します。", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "image": "https://profile.matsuo03.com/column/kyujinhyo-ai/img/eyecatch.webp", "author": {"@type": "Person", "name": "松尾隆弘", "url": "https://profile.matsuo03.com/"}, "publisher": {"@type": "Organization", "name": "オフィスマツオ", "url": "https://profile.matsuo03.com/"}, "mainEntityOfPage": "https://profile.matsuo03.com/column/kyujinhyo-ai/"}</script>
 </head>
@@ -142,6 +153,17 @@
 <p>調査の詳細は、以下の参考データをご覧ください。</p>
 
 <p>参考：<a href="https://biz.moneyforward.com/employee/topics/17392" target="_blank" rel="noopener">マネーフォワード｜人事労務の業務とAIに関する調査</a></p>
+
+<p>なお、採用の仕事でAIに個人情報をどこまで入れてよいかは、関連記事「採用AIのメリット3つと注意点｜元人事が導入4ステップを解説」でも解説しているので、あわせて読んでみてください。</p>
+
+<a href="../saiyo-ai/index.html" class="relcard" style="display:flex;align-items:stretch;margin:28px 0;border:1px solid #e2e5ea;border-radius:10px;background-color:#ffffff;overflow:hidden;text-decoration:none;color:#1a1a1a;transition:transform 0.25s ease,box-shadow 0.25s ease,border-color 0.25s ease;">
+  <div style="flex:0 0 34%;max-width:220px;min-height:120px;background-color:#eef1f5;position:relative;overflow:hidden;"><img src="../saiyo-ai/img/eyecatch.webp" alt="" loading="lazy" decoding="async" class="relcard__img" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;margin:0;transition:transform 0.5s ease;"></div>
+  <div style="flex:1 1 auto;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;">
+    <span style="display:inline-block;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:0.06em;color:#2f6df6;background-color:#eaf1ff;padding:3px 9px;border-radius:99px;line-height:1.4;">あわせて読みたい</span>
+    <span style="font-size:16px;font-weight:700;line-height:1.55;color:#1a1a1a;">採用AIのメリット3つと注意点｜元人事が導入4ステップを解説</span>
+    <span style="font-size:12px;color:#8a919b;">profile.matsuo03.com</span>
+  </div>
+</a>
 
 <h2>ChatGPT無料版で求人票を作成する3つの手順</h2>
 
