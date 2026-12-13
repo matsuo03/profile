@@ -48,10 +48,9 @@
   box-shadow:0 10px 22px rgba(0,0,0,0.13),0 0 0 1px #2f6df6;
 }
 .relcard:hover .relcard__img{transform:scale(1.06)}
-/* 関連記事のバナー：スマホの幅では画像を上に置き、アイキャッチ全体（1200:630）を見せる */
+/* 関連記事のバナー：スマホの幅では画像を出さず、文字（ラベル・題名・ドメイン）だけにする */
 @media (max-width: 600px) {
-  .relcard { flex-direction: column !important; }
-  .relcard > div:first-child { flex: none !important; width: 100%; max-width: none !important; min-height: 0 !important; aspect-ratio: 1200 / 630; }
+  .relcard > div:first-child { display: none !important; }
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "採用AIのメリット3つと注意点｜元人事が導入4ステップを解説", "description": "採用AIは、AIに任せる作業と人が決める判断を分けて使えば、作業時間を減らしながら選考の質を保つ助けになります。人事30年の筆者が、メリット3つとデメリット、使える場面、導入の4ステップ、AIの文面で確かめる点と個人情報の注意点を解説します。", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "image": "https://profile.matsuo03.com/column/saiyo-ai/img/eyecatch.webp", "author": {"@type": "Person", "name": "松尾隆弘", "url": "https://profile.matsuo03.com/"}, "publisher": {"@type": "Organization", "name": "オフィスマツオ", "url": "https://profile.matsuo03.com/"}, "mainEntityOfPage": "https://profile.matsuo03.com/column/saiyo-ai/"}</script>
