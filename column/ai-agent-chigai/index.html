@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<!-- Googleアナリティクス：本番のアドレス（profile.matsuo03.com）で開いたときだけ読み込む。ローカルでの確認は記録しない -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  if (location.hostname === 'profile.matsuo03.com') {
+    var gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-YJNTJTMES1';
+    document.head.appendChild(gaScript);
+    gtag('js', new Date());
+    gtag('config', 'G-YJNTJTMES1');
+  }
+</script>
+<title>対話型AIとAIエージェントの違い3つ｜元人事が使い分け方を解説｜オフィスマツオ</title>
+<meta name="description" content="対話型AIは聞かれたことに答え、AIエージェントは目的を渡すと作業を進めるAIです。人事30年の筆者が、違い3つ、ChatGPT・Copilot・Claude Codeの見分け方、人事・総務の仕事での使い分けの基準、AIエージェントに任せる前に整える4つを解説します。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="対話型AIとAIエージェントの違い3つ｜元人事が使い分け方を解説｜オフィスマツオ">
+<meta property="og:description" content="対話型AIは聞かれたことに答え、AIエージェントは目的を渡すと作業を進めるAIです。人事30年の筆者が、違い3つ、ChatGPT・Copilot・Claude Codeの見分け方、人事・総務の仕事での使い分けの基準、AIエージェントに任せる前に整える4つを解説します。">
+<meta property="og:image" content="https://profile.matsuo03.com/column/ai-agent-chigai/img/eyecatch.webp">
+<meta property="og:url" content="https://profile.matsuo03.com/column/ai-agent-chigai/">
+<link rel="canonical" href="https://profile.matsuo03.com/column/ai-agent-chigai/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css?v=20261211b">
+<link rel="stylesheet" href="../../assets/blog.css">
+<style>
+.post-body figure img { width: 100%; }
+/* このページだけ：手紙の画面の画像は、スマホの幅のとき、中の文字が読める大きさにし、画像だけを横にずらして見る形にする */
+@media (max-width: 600px) {
+  .post-body .fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .post-body .fig-scroll img { width: 600px; max-width: none; }
+}
+/* このページだけ：本文の後ろに関連記事・相談の枠がないため、著者の枠の下に余白をとる */
+.post-wrap { padding-bottom: 80px; }
+/* 題名は「｜」の後ろで改行する。スマホの幅では、改行すると前半が不自然な所で折り返すため、改行しない */
+@media (max-width: 600px) { .post-title br { display: none; } }
+/* 関連記事のバナー（relcard）：マウスを乗せたとき浮き上がる効果 */
+.relcard:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 22px rgba(0,0,0,0.13),0 0 0 1px #2f6df6;
+}
+.relcard:hover .relcard__img{transform:scale(1.06)}
+/* 関連記事のバナー：スマホの幅では画像を出さず、文字（ラベル・題名・ドメイン）だけにする */
+@media (max-width: 600px) {
+  .relcard > div:first-child { display: none !important; }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "対話型AIとAIエージェントの違い3つ｜元人事が使い分け方を解説", "description": "対話型AIは聞かれたことに答え、AIエージェントは目的を渡すと作業を進めるAIです。人事30年の筆者が、違い3つ、ChatGPT・Copilot・Claude Codeの見分け方、人事・総務の仕事での使い分けの基準、AIエージェントに任せる前に整える4つを解説します。", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "image": "https://profile.matsuo03.com/column/ai-agent-chigai/img/eyecatch.webp", "author": {"@type": "Person", "name": "松尾隆弘", "url": "https://profile.matsuo03.com/"}, "publisher": {"@type": "Organization", "name": "オフィスマツオ", "url": "https://profile.matsuo03.com/"}, "mainEntityOfPage": "https://profile.matsuo03.com/column/ai-agent-chigai/"}</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">オフィスマツオ</a>
+    <nav class="nav" aria-label="メニュー">
+      <a href="../../index.html">プロフィール</a>
+      <a href="../../training/index.html">AI研修</a>
+      <a href="../../support/index.html">導入支援</a>
+      <a href="../../services/index.html">サービスと料金</a>
+      <a href="../../column/index.html">コラム</a>
+      <a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSe7q2_hIjnWbo7L6vINcAHowhrDMNCbb0qg3G1tJ8zzM8eirQ/viewform?usp=dialog" target="_blank" rel="noopener">無料相談</a>
+    </nav>
+  </div>
+</header>
+
+<main class="post">
+  <div class="post-wrap">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../../index.html">プロフィール</a><span>›</span><a href="../index.html">コラム</a><span>›</span>人事×AI</nav>
+    <p class="post-meta"><span class="cat">人事×AI</span><span>公開 <time datetime="2026-12-16">2026年12月16日</time></span></p>
+    <h1 class="post-title">対話型AIとAIエージェントの違い3つ｜<br>元人事が使い分け方を解説</h1>
+    <img width="1200" height="630" class="post-eyecatch" src="img/eyecatch.webp" alt="対話型AIとAIエージェントの違い3つ｜元人事が使い分け方を解説">
+    <div class="post-body">
+<p>ChatGPTで下書きはしていても、答えを別のツールに貼る手作業が残っている方には、「AIエージェントはChatGPTと何が違う？」「自社にはどっちが要る？」といった疑問もあるのではないでしょうか。</p>
+
+<p>1つのサービスに両方の使い方があるものもありますが、対話型AIは聞かれたことに答え、AIエージェントは目的を渡すと作業を進めるAIです。</p>
+
+<p>この記事では、3つの違いと身近なサービスの見分け方、人事・総務の仕事での使い分けの基準、AIエージェントに任せる前に整えることを解説するので、ぜひ参考にしてください。</p>
+
+<h2>対話型AIとAIエージェントの違いは3つ</h2>
+
+<p>この記事では、質問や依頼を入れると答えや文章が返ってくるAIを、対話型AIと呼びます。ChatGPTの画面で質問して答えを受け取るのは、対話型AIの使い方です。総務省と経済産業省の「AI事業者ガイドライン（第1.2版）」も、冒頭で「対話型の生成 AI によって『AI の民主化』が起こり」と書いています。</p>
+
+<p>AIエージェントについては、同じガイドラインが「特定の目標を達成するために、環境を感知し自律的に行動する AI システム」と定めています。注には、自律は高度な状態だけを指すのではなく「ある程度の自律性を持つものも含む」とあり、何もかも自分で決めて動くAIだけを指す言葉ではありません。</p>
+
+<p>対話型AIとAIエージェントの違いを表にまとめると、次の3つです。</p>
+
+<div class="wp-block-table"><table><thead><tr><th>比べること</th><th>対話型AI</th><th>AIエージェント</th></tr></thead><tbody><tr><td>AIに渡すもの</td><td>質問や依頼を1つずつ渡す</td><td>目的を渡す</td></tr><tr><td>AIが操作できる範囲</td><td>チャットの画面の中で答えを返す</td><td>ファイルやブラウザ、ほかのツールを操作する</td></tr><tr><td>人が手を動かす場面</td><td>答えを写して次の作業へ運ぶ</td><td>要所で結果を確かめる</td></tr></tbody></table></div>
+
+<p>参考：<a href="https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/pdf/20260331_1.pdf" target="_blank" rel="noopener">AI事業者ガイドライン（第1.2版）（総務省・経済産業省・令和8年3月31日）</a></p>
+
+<h3>AIに渡すものが質問か目的かで違う</h3>
+
+<p>対話型AIには質問や依頼を1つずつ渡し、AIエージェントには目的を渡します。対話型AIは1つの質問に1つの答えを返すため、次の作業に進むには、人が答えを読んで次の依頼を考えなければなりません。</p>
+
+<p>一方、AIエージェントは目的を受け取ると、作業の段取りを自分で立てて進めます。Claude Codeの製品ページにある「計画を立案し、不明点を確認しながら、数時間から数日にわたる作業を処理します」の一文も、目的を渡して任せる使い方の説明です。</p>
+
+<p>人事・総務の仕事に置き換えると、対話型AIには「研修の案内文を書いて」のように、答えを1つ求めて頼みます。AIエージェントになら、「この資料をもとに案内文を作り、決まったフォルダに保存して」のように、仕上がりまでの目的をまとめて渡すことも可能です。</p>
+
+<p>参考：<a href="https://claude.com/ja/product/claude-code" target="_blank" rel="noopener">Claude Code（Anthropic）</a></p>
+
+<h3>AIが操作できる範囲が違う</h3>
+
+<p>対話型AIの答えは、チャットの画面の中に返ってきます。答えを仕事に使うには、人が文章を写して、メールやファイルに貼り付けなければなりません。</p>
+
+<p>AIエージェントが作業の中で扱うのは、ファイルの読み書きや、ブラウザ・ほかのツールの操作です。たとえばOpenAIのCodexは、公式ページで「コンピュータとブラウザのツールを使って、要件を満たすまで作業結果の検証を続けます」と紹介されています。</p>
+
+<p>どこまで操作できるかは、使う人が渡す権限しだいです。Codexの公式ページにも、「必要なコンテキストとアクセス権を与えることで、複数のアプリにまたがる操作や、より多くの作業を任せられます」とあり、権限を広げるほどAIに任せられる作業も増えていきます。</p>
+
+<p>参考：<a href="https://openai.com/ja-JP/codex/" target="_blank" rel="noopener">Codex（OpenAI）</a></p>
+
+<h3>人が手を動かす場面が違う</h3>
+
+<p>対話型AIでは、答えを写して別のツールに貼る、次の依頼を考えるといった作業を人が受け持ちます。AIが返すのは答えまでで、仕事を次の段階へ進めるのは人の手です。</p>
+
+<p>AIエージェントでは、途中の作業はAIが進め、人は結果や大事な操作の前で確かめる役に回ります。人の手が要らなくなるわけではなく、人が手を動かす場面が、作業の途中から最後の確認へ移ると考えてください。</p>
+
+<h2>身近なAIサービスは対話型AIかAIエージェントか</h2>
+
+<p>「ChatGPTはAIエージェントなのか」と迷ったときは、ふだんの使い方と、同じ会社が用意しているほかの道具を分けて考えてください。ChatGPTやMicrosoft Copilotは、質問と答えのやり取りでは対話型AIとして動きますが、作業を進める道具やエージェントを作る道具が別に用意されています。</p>
+
+<p>ここでは、ChatGPT・Microsoft Copilot・Claude Codeの3つを、どう使うとAIエージェントになるかで紹介します。料金やプランは変わることがあるため、使う前に各社の公式ページで確かめてください。</p>
+
+<h3>ChatGPTはCodexを使うとエージェントになる</h3>
+
+<p>ChatGPTは、OpenAIのヘルプで「幅広いタスクを支援する対話型 AI アシスタント」と説明されています。質問を入れて答えを受け取るふだんの使い方は、対話型AIです。</p>
+
+<p>ChatGPTでAIエージェントに当たるのは、ChatGPTのプランに含まれるCodexです。Codexの公式ページは「Codex は多数のエージェントを並行して動かし」と説明していますが、紹介されている使い方はプログラムを作る仕事が中心で、事務の仕事向けとは書かれていません。</p>
+
+<p>料金ページによると、Codexは無料版のChatGPTでも制限付きで試せます。月3,000円のPlusプランには「毎週数回の集中的なコーディングセッション」の利用枠があり、「Deep Research とエージェントモードの利用拡大」の項目も並んでいます。</p>
+
+<p>参考：<a href="https://help.openai.com/ja-jp/articles/9260256-chatgpt-capabilities-overview" target="_blank" rel="noopener">ChatGPT の機能概要（OpenAI ヘルプセンター）</a>／<a href="https://chatgpt.com/ja-JP/codex/pricing/" target="_blank" rel="noopener">Codexの料金（OpenAI）</a></p>
+
+<p>なお、ChatGPTを対話型AIとして使う例は、関連動画『<a href="https://www.youtube.com/watch?v=siV5jfQk_Q8" target="_blank" rel="noopener">求人票の下書きをChatGPTで作る｜人事が最後に確かめる4つのこと</a>』で、求人票の下書きを作る実際の画面とともに紹介しているので、参考にしてください。</p>
+
+<div class="video"><iframe src="https://www.youtube.com/embed/siV5jfQk_Q8" title="YouTube動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+<h3>Copilot Studioで作るとエージェントになる</h3>
+
+<p>Microsoft Copilotは、公式ページで「Chat して回答の検索、コンテンツの作成、タスクの完了を行います」と紹介されているAIです。チャットで質問して答えを受け取る使い方は、対話型AIに当たります。</p>
+
+<p>エージェントを作るために、MicrosoftはCopilot Studioを用意しています。Microsoft Learnの説明では、Copilot Studioは「AI搭載のエージェントやワークフローの構築と管理のため」のスタジオで、エージェントは「会話を処理しタスクを完了するAIアシスタント」です。</p>
+
+<p>Copilot Studioは、プログラミングの専門知識がなくても画面の操作でエージェントを作れる道具として紹介されています。ただし、製品ページには「エージェントを使用するには Azure サブスクリプションが必要です」とあり、契約の準備も要ります。</p>
+
+<p>参考：<a href="https://copilot.com/ja-jp/" target="_blank" rel="noopener">Microsoft Copilot</a>／<a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/fundamentals-what-is-copilot-studio" target="_blank" rel="noopener">Copilot Studio の概要（Microsoft Learn）</a>／<a href="https://www.microsoft.com/ja-jp/copilot/products/copilot-studio" target="_blank" rel="noopener">Copilot Studio（Microsoft）</a></p>
+
+<h3>Claude Codeは最初からエージェントになっている</h3>
+
+<p>Claude Codeは、Anthropicの公式ドキュメントで「エージェント型コーディングツール」と説明されている道具です。「コードベースを読み取り、ファイルを編集し、コマンドを実行し」とあるとおり、もとはプログラムを作るための道具として出ています。</p>
+
+<p>何を許すかは使う人が決め、製品ページにも「権限はカスタマーが設定します」と書かれています。Claudeの料金ページのよくある質問には「Claude Codeはすべての有料プランに含まれています」とあり、無料のFreeプランでは使えません。</p>
+
+<p>私自身は公式の用途とは別に、記事の進行管理やセミナーの資料づくりを受け持つ秘書をClaude Codeで作り、仕事を分担しています。</p>
+
+<p>参考：<a href="https://code.claude.com/docs/ja/overview" target="_blank" rel="noopener">Claude Code 概要（Claude Code Docs）</a>／<a href="https://claude.com/ja/pricing" target="_blank" rel="noopener">Claudeの料金</a></p>
+
+<h2>対話型AIとAIエージェントを使い分ける基準</h2>
+
+<p>対話型AIとAIエージェントは、どちらかが上位互換の関係ではありません。1回で終わる仕事か、作業が続く仕事か、決まった間隔でくり返す仕事か、仕事の形で選んでください。</p>
+
+<p>人事・総務の仕事でも、求人票の下書きのように対話型AIで足りるものと、AIエージェントに任せたほうが手間の減るものが混ざっています。ここでは、仕事の形ごとに3つの基準を紹介します。</p>
+
+<h3>1回の依頼で終わる仕事は対話型AIで足りる</h3>
+
+<p>求人票の下書きや社内の案内文、メールの文面のように、1回頼んで人が直せば終わる仕事は、対話型AIで足ります。答えが1回で出て、あとは人が直して使うだけのため、わざわざAIエージェントを用意するほどではありません。私のAI研修でも、総務の場合の使い方として、社内文書や案内文の作成、情報の整理を挙げています。</p>
+
+<p>ただし、対話型AIの答えも、そのまま使えるとは限りません。私がChatGPTで求人票の下書きを作ったときは、メモに書いた年齢の希望が、確認を促す印つきのまま応募資格の行に残りました。公開の前には、人が読んで直す必要があります。</p>
+
+<p>なお、対話型AIで求人票を作る手順を詳しく知りたい方は、関連記事「<a href="../kyujinhyo-ai/index.html">求人票をAI（ChatGPT）で作る手順｜依頼文3つと人事が確かめる4つのこと</a>」も読んでみてください。</p>
+
+<a href="../kyujinhyo-ai/index.html" class="relcard" style="display:flex;align-items:stretch;margin:28px 0;border:1px solid #e2e5ea;border-radius:10px;background-color:#ffffff;overflow:hidden;text-decoration:none;color:#1a1a1a;transition:transform 0.25s ease,box-shadow 0.25s ease,border-color 0.25s ease;">
+  <div style="flex:0 0 34%;max-width:220px;min-height:120px;background-color:#eef1f5;position:relative;overflow:hidden;"><img src="../kyujinhyo-ai/img/eyecatch.webp" alt="" loading="lazy" decoding="async" class="relcard__img" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;margin:0;transition:transform 0.5s ease;"></div>
+  <div style="flex:1 1 auto;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;">
+    <span style="display:inline-block;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:0.06em;color:#2f6df6;background-color:#eaf1ff;padding:3px 9px;border-radius:99px;line-height:1.4;">あわせて読みたい</span>
+    <span style="font-size:16px;font-weight:700;line-height:1.55;color:#1a1a1a;">求人票をAI（ChatGPT）で作る手順｜依頼文3つと人事が確かめる4つのこと</span>
+    <span style="font-size:12px;color:#8a919b;">profile.matsuo03.com</span>
+  </div>
+</a>
+
+<h3>作業がいくつも続く仕事はAIエージェントに向く</h3>
+
+<p>書類の整理と要約のように、読む、まとめる、決まった形で保存すると作業が続く仕事は、AIエージェントに向いています。対話型AIで同じ仕事をすると、作業ごとに答えを写し、次の依頼を入れ直す手間が人に残ります。</p>
+
+<p>私も秘書に任せるようになってから、依頼ごとに画面を開き直す手間はなくなりました。人事・総務の仕事を、向いているAIで分けると次のとおりです。</p>
+
+<div class="wp-block-table"><table><thead><tr><th>人事・総務の仕事</th><th>向いているAI</th></tr></thead><tbody><tr><td>求人票の下書き</td><td>対話型AI</td></tr><tr><td>社内の案内文の作成</td><td>対話型AI</td></tr><tr><td>議事録の作成</td><td>対話型AI</td></tr><tr><td>書類の整理・要約</td><td>AIエージェント</td></tr><tr><td>メールの確認と返信の下書き</td><td>AIエージェント</td></tr></tbody></table></div>
+
+<p>どちらに当たるか迷う仕事は、人が途中で答えを写して次の作業へ運んでいるかどうかで見分けてください。</p>
+
+<h3>決まった間隔でくり返す仕事はAIエージェントに向く</h3>
+
+<p>毎日や1時間ごとのように決まった間隔で確かめる仕事も、人が時計を見て様子を見に行く手間をAIに渡せるため、AIエージェントに向いています。</p>
+
+<p>私の秘書のうち、メール担当のミッキーは1時間ごとにメールを確認し、返信の下書きを用意してくれます。届いたメールを読んで下書きを作るところまでは、私が画面を開く必要はありません。</p>
+
+<p>ただし、返信を送る前に中身を確かめて判断するのは私です。下書きはAIに任せ、最後の確認と判断は人が受け持つ分担にしておけば、くり返しの仕事を任せても、外に出る中身には人の目が通ります。</p>
+
+<h2>AIエージェントに仕事を分担している私の例</h2>
+
+<p>仕事が増えたことで、以前の私は、案件ごとに指示を出し、自分で確認しなければならないのが大変でした。そこで、Claude CodeでAIの秘書を5人作り、担当を分けました。</p>
+
+<p>統括の山口が私の相談を受けて仕事を振り分け、記事の進行管理は高橋、セミナーの資料は星野、動画づくりと発信は森川が受け持ちます。アプリやツール、YouTube以外の動画の制作は工藤の担当です。メール担当のミッキーは1時間ごとにメールを確認し、返信の下書きを用意します。</p>
+
+<p>私が頼む相手は、統括の山口1人だけです。ChatGPTに一問一答で頼んでいた頃は、複数の依頼をそれぞれ別の画面を開いて指示していましたが、今はその必要がなくなり、出力の精度も上がりました。</p>
+
+<figure><div class="fig-scroll"><img loading="lazy" width="1200" height="600" src="img/letters.webp" alt="山口と高橋がやり取りした手紙の一覧と、1通の中身"></div><figcaption>この記事を作るときに、統括の山口と記事の進行管理を受け持つ高橋がやり取りした手紙の一覧と、1通の中身（実際の手紙を見やすく並べた画面）</figcaption></figure>
+
+<p>AIエージェントを使わずに自分で進めていた頃と比べると、確認の時間は3分の1に減りました。何より大きかったのは、統括の山口に窓口を1本化できたことです。</p>
+
+<p>一方で、外に出す前の確認は変わっていません。返信のメールもSNSの投稿もサイトの更新も、外に出す前に中身を確かめて判断するのは、今も私の役目です。</p>
+
+<p>Claude Codeを使うには、Claudeの有料プランが要ります。大量の作業をさせなければ、Proプラン（月払い22ドル）で足りると私は考えています。最初はProプランで始め、足りなくなったらProの5倍の使用量があるMaxプラン（月110ドル）に上げる順番がおすすめです。いきなりMaxプランから始めると、費用のハードルが高く感じられるかもしれません。金額はどちらも、料金ページにある10%消費税込みの表示です。料金とプランは変わることがあるため、使う前に確かめてください。</p>
+
+<p>参考：<a href="https://claude.com/ja/pricing" target="_blank" rel="noopener">Claudeの料金</a></p>
+
+<h2>AIエージェントに任せる前に整えること</h2>
+
+<p>AIエージェントで気をつけたいのは、渡した権限の範囲で、AIが操作まで進められる点です。対話型AIなら間違った答えは画面の中にとどまりますが、AIエージェントはファイルの書き換えやメールの送信まで受け持てるため、間違えたときの影響が画面の外にまで及ぶことがあります。</p>
+
+<p>危険だからと使わずにおくのではなく、任せる前に整えておきたいことがあります。ここで紹介するのは、私が秘書を動かしながら決めてきたことと、AI事業者ガイドラインがAIを使う側に挙げている注意をもとにした4つです。</p>
+
+<h3>担当ごとに任せる範囲を決める</h3>
+
+<p>AIエージェントに仕事を任せるときは、担当ごとに受け持つ作業と責任の範囲をはっきりさせてください。私が秘書を動かしてきた中でも、担当者に担当以外のことを任せて失敗するケースは少なくありませんでした。</p>
+
+<p>私の秘書では、記事の進行管理を高橋、セミナーの資料を星野が受け持つように、1人に1つの役目を持たせています。仕事を頼むときも、それぞれの担当がどこまでの作業に責任を持つかを決めてから渡すようにしました。</p>
+
+<p>人事・総務の仕事なら、メールの返信の下書きを受け持つ担当、書類の整理と要約を受け持つ担当のように分けられます。担当ごとにどこまでやってよいかを書いておき、範囲の外の仕事は別の担当に回しましょう。</p>
+
+<h3>AIが使える権限を必要な分にしぼる</h3>
+
+<p>AIエージェントは、許された範囲でファイルやほかのツールを操作します。読み書きできるファイルや、送信・削除などの操作は、仕事に要る分だけにしぼっておいてください。</p>
+
+<p>Claude Codeの製品ページには、「パーミッションモード、許可・拒否ルール、およびフックによって、承認の要否が決まります」とあります。たとえば、読むだけでよい資料は読むだけにし、メールの送信やファイルの削除は許さないか、実行の前に許可を求める設定にしておきます。</p>
+
+<p>AIに渡す情報も、仕事に要る分だけにしてください。AI事業者ガイドラインも、AI全般の注意として、個人情報や機密情報を「不適切に入力することがないよう注意を払う」ことを挙げています。</p>
+
+<p>参考：<a href="https://claude.com/ja/product/claude-code" target="_blank" rel="noopener">Claude Code（Anthropic）</a>／<a href="https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/pdf/20260331_1.pdf" target="_blank" rel="noopener">AI事業者ガイドライン（第1.2版）（総務省・経済産業省）</a></p>
+
+<h3>自分しか知らない一次情報を用意する</h3>
+
+<p>AIエージェントに任せる仕事には、自分しか知らない経験や一次情報を、人が用意して渡してください。情報集めまでAIに任せると、古い情報を探してくることもあります。</p>
+
+<p>私の場合、たとえば記事であれば、自分しか知らないものも含まれる経験や一次情報を、自分で用意してから秘書に渡しています。</p>
+
+<p>人事・総務の仕事で人が用意したいのは、社内の規程や決まりごと、過去の案内文のように、会社の中にしかない情報です。こうした社内の情報を人が渡さなければ、AIの答えは自社の事情を踏まえないものになってしまいます。</p>
+
+<h3>外に出す前に人が確かめる流れを作る</h3>
+
+<p>メールの送信やサイトへの公開のように外に出る操作の前には、人が確かめる場面を、仕事の流れの中に入れておきます。私の分担でも、秘書が受け持つのは下書きや下調べまでで、外に出す前の確認と判断は私の役目です。</p>
+
+<p>AI事業者ガイドラインも、AI全般について「人間の判断を介在させることにより、人間の尊厳及び自律を守りながら予期せぬ事故を防ぐことも可能となる」と書いています。確かめる場面はあとから付け足すのではなく、任せる流れを作るときに最初から組み込んでおきましょう。</p>
+
+<p>参考：<a href="https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/pdf/20260331_1.pdf" target="_blank" rel="noopener">AI事業者ガイドライン（第1.2版）（総務省・経済産業省）</a></p>
+
+<p>なお、AIが作った文面で人事が確かめる点を知りたい方は、関連記事「<a href="../saiyo-ai/index.html">採用AIのメリット3つと注意点｜元人事が導入4ステップを解説</a>」も読んでみてください。</p>
+
+<a href="../saiyo-ai/index.html" class="relcard" style="display:flex;align-items:stretch;margin:28px 0;border:1px solid #e2e5ea;border-radius:10px;background-color:#ffffff;overflow:hidden;text-decoration:none;color:#1a1a1a;transition:transform 0.25s ease,box-shadow 0.25s ease,border-color 0.25s ease;">
+  <div style="flex:0 0 34%;max-width:220px;min-height:120px;background-color:#eef1f5;position:relative;overflow:hidden;"><img src="../saiyo-ai/img/eyecatch.webp" alt="" loading="lazy" decoding="async" class="relcard__img" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;margin:0;transition:transform 0.5s ease;"></div>
+  <div style="flex:1 1 auto;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;">
+    <span style="display:inline-block;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:0.06em;color:#2f6df6;background-color:#eaf1ff;padding:3px 9px;border-radius:99px;line-height:1.4;">あわせて読みたい</span>
+    <span style="font-size:16px;font-weight:700;line-height:1.55;color:#1a1a1a;">採用AIのメリット3つと注意点｜元人事が導入4ステップを解説</span>
+    <span style="font-size:12px;color:#8a919b;">profile.matsuo03.com</span>
+  </div>
+</a>
+
+<h2>対話型AIとAIエージェントに関するよくある質問</h2>
+
+<p>対話型AIとAIエージェントについて、出やすい疑問を2つ取り上げます。</p>
+
+<h3>AIエージェントとチャットボットの違いは何ですか？</h3>
+
+<p>違いは、チャットボットが会話の窓口として使われることが多いのに対し、AIエージェントは目的に向けて作業そのものを進める点です。チャットボットでは、よくある質問に用意した答えを返す使われ方をよく見かけます。なお、社内の問い合わせに答えるチャットボットを、AIエージェントの仕組みで作ることもできます。</p>
+
+<h3>AIエージェントとAIの違いは何ですか？</h3>
+
+<p>AIエージェントはAIの一種です。AI事業者ガイドラインも、AIエージェントを「環境を感知し自律的に行動する AI システム」と定めています。対話型AIもAIエージェントもAIで、目標に向けて自分で作業を進めるかどうかが違います。</p>
+
+<h2>対話型AIとAIエージェントは仕事の形で選ぶ</h2>
+
+<p>対話型AIとAIエージェントは、AIに渡すもの、AIが操作できる範囲、人が手を動かす場面の3つが違います。求人票の下書きのように1回の依頼で終わる仕事は対話型AIで足り、作業が続く仕事や決まった間隔でくり返す仕事はAIエージェントに向いています。</p>
+
+<p>AIエージェントに任せる前には、担当ごとの範囲、AIが使える権限、自分しか知らない一次情報、外に出す前の人の確認の4つを整えてください。私も秘書に仕事を分担していますが、外に出す前の確認と判断は、今も自分で受け持っています。</p>
+
+<p>オフィスマツオでは、人事として30年働いてきた経験をもとに、AIを仕事に取り入れたい中小企業の相談に応じています。自社のどの仕事を対話型AIで進め、どの仕事をAIエージェントに任せられるかの整理から、一緒に考えましょう。AIエージェントの構築は<a href="../../services/index.html#ai-agent">AIエージェント構築のサービス</a>、AI研修の内容は<a href="../../training/index.html">AI研修のページ</a>で紹介しています。AIの使い分けに迷っている方は、<a href="https://docs.google.com/forms/d/e/1FAIpQLSe7q2_hIjnWbo7L6vINcAHowhrDMNCbb0qg3G1tJ8zzM8eirQ/viewform?usp=dialog" target="_blank" rel="noopener">30分の無料相談</a>からお申し込みください。</p>
+    </div>
+    <aside class="author-box">
+  <img src="../../images/matsuo.webp" alt="松尾隆弘" width="96" height="96">
+  <div>
+    <p class="author-name">この記事を書いた人<strong>松尾隆弘（オフィスマツオ）</strong></p>
+    <p>人事×AI活用アドバイザー。人事歴30年、結婚式場・ホテル・小売で人事責任者を務め、1,000人以上の面接に携わりました。人事専門ライターとして人事・採用の専門記事を執筆してきた経験をもとに、今は中小企業向けのAI研修・AI導入支援を行っています。</p>
+    <a class="btn-sm" href="../../index.html">プロフィールを見る</a>
+  </div>
+</aside>
+  </div>
+
+</main>
+
+<footer>
+  <p class="footer-links"><a href="../../index.html">プロフィール</a><a href="../../training/index.html">AI研修</a><a href="../../support/index.html">AI導入支援</a><a href="../../services/index.html">サービスと料金</a><a href="../../column/index.html">コラム</a><a href="../../privacy/index.html">プライバシーポリシー</a></p>
+  <p class="footer-sns" aria-label="SNS"><a href="https://www.youtube.com/@matsuo03" target="_blank" rel="noopener">YouTube</a></p>
+  <p>拠点：<a href="../../training/fukuoka/index.html">福岡県宗像市</a>。研修はオンラインを基本としています。福岡県内の企業様は、対面での実施も可能です。</p>
+  <p>&copy; オフィスマツオ 松尾隆弘</p>
+</footer>
+
+</body>
+</html>
