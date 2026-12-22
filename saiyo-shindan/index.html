@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 外との通信を、決めた送り先だけに絞る設定。Googleアナリティクス（googletagmanager.com・google-analytics.com・google.com）と、
+     サイトに自動で入る Cloudflare Web Analytics（cloudflareinsights.com・自分のサイト）だけを通す -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; img-src data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<!-- Google tag (gtag.js) -->
+<!-- Googleアナリティクス：本番のアドレス（profile.matsuo03.com）で開いたときだけ読み込む。ローカルでの確認は記録しない -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  if (location.hostname === 'profile.matsuo03.com') {
+    var gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-YJNTJTMES1';
+    document.head.appendChild(gaScript);
+    gtag('js', new Date());
+    gtag('config', 'G-YJNTJTMES1');
+  }
+</script>
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:,">
+<title>採用課題診断アプリ｜採用活動の10項目チェックリスト｜オフィスマツオ</title>
+<meta name="description" content="求人を出しても応募が来ない会社のための、無料の採用診断です。11の質問に答えると、最初に見直す所と、自社でできる改善の手順がわかります。登録は不要です。">
+<link rel="canonical" href="https://profile.matsuo03.com/saiyo-shindan/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="採用課題診断アプリ｜採用活動の10項目チェックリスト｜オフィスマツオ">
+<meta property="og:description" content="求人を出しても応募が来ない会社のための、無料の採用診断です。11の質問に答えると、最初に見直す所と、自社でできる改善の手順がわかります。登録は不要です。">
+<meta property="og:url" content="https://profile.matsuo03.com/saiyo-shindan/">
+<meta property="og:image" content="https://profile.matsuo03.com/saiyo-shindan/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  --bg: #faf8f4; --surface: #fffdf9; --ink: #1f2933; --muted: #5b6672;
+  --navy: #1f3a5f; --navy-soft: #e8eef6; --accent: #c8691c; --accent-soft: #fbefe3;
+  --line: #e4ddd2; --radius: 16px;
+  --serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--bg); color: var(--ink);
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 17px; line-height: 1.9; letter-spacing: .02em; overflow-wrap: anywhere; line-break: strict;
+}
+h1, h2, h3, h4 { font-feature-settings: "palt"; word-break: auto-phrase; }
+h1, h2, h3 { font-family: var(--serif); color: var(--navy); }
+p { margin: 0 0 1em; }
+button { font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+
+.site-header { border-bottom: 1px solid var(--line); }
+.site-header div { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+.site-header a { display: inline-block; padding: 14px 0; font-weight: 700; color: var(--navy); letter-spacing: .08em; text-decoration: none; }
+.site-header a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 56px 20px 80px; }
+footer { border-top: 1px solid var(--line); background: var(--surface); text-align: center; color: var(--muted); font-size: 14px; padding: 24px 20px; }
+footer p { margin: 0; }
+footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; margin-bottom: 8px; }
+footer a { padding: 9px 0; color: var(--navy); text-decoration: none; }
+
+.btn {
+  display: inline-block; border: 1px solid transparent; border-radius: 999px; padding: 14px 32px;
+  font-weight: 700; font-size: 16px; line-height: 1.6; text-align: center; text-decoration: none;
+  transition: background-color .2s, color .2s;
+}
+.btn-primary { background: var(--accent); color: var(--surface); }
+.btn-primary:hover { background: #b25b14; }
+.btn-ghost { background: transparent; border-color: var(--navy); color: var(--navy); }
+.btn-ghost:hover { background: var(--navy); color: var(--surface); }
+.btn-text { background: none; border: 0; padding: 10px 0; color: var(--navy); font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+/* 最初の画面 */
+/* 見出しが1行に収まるよう、左右の余白40pxを除いた幅に合わせて大きさを変える */
+.start h1 { font-size: min(36px, calc((100vw - 40px) / 15.8)); line-height: 1.5; letter-spacing: .04em; margin: 0 0 16px; }
+@media (max-width: 640px) { .start h1 { letter-spacing: 0; } }
+.start .catch { font-family: var(--serif); font-size: 20px; line-height: 1.8; margin: 0 0 24px; }
+.start .notes { margin: 0 0 24px; padding: 20px 20px 20px 40px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-size: 16px; }
+.start .author { color: var(--muted); font-size: 15px; margin-bottom: 32px; }
+
+/* 質問 */
+.progress { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; font-size: 14px; color: var(--muted); font-feature-settings: "tnum"; }
+.progress .bar { flex: 1; height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.progress .bar i { display: block; height: 100%; background: var(--navy); }
+.eyebrow { color: var(--accent); font-weight: 700; font-size: 15px; letter-spacing: .08em; margin: 0 0 8px; }
+.question h1 { font-size: 28px; line-height: 1.5; margin: 0 0 10px; }
+.question .qtext { font-size: 17px; line-height: 1.8; margin: 0 0 10px; }
+.question .example { color: var(--muted); font-size: 15px; line-height: 1.85; margin: 0; }
+.choices { display: grid; gap: 12px; margin: 28px 0 24px; }
+.choice {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; width: 100%; text-align: left;
+  background: var(--surface); border: 1px solid #cfc5b6; border-radius: var(--radius); padding: 14px 20px; line-height: 1.7;
+}
+.choice b { font-weight: 700; color: var(--navy); }
+.choice small { font-size: 14px; color: var(--muted); }
+.choice[aria-pressed="true"] { border-color: var(--navy); background: var(--navy-soft); box-shadow: inset 0 0 0 1px var(--navy); }
+@media (hover: hover) { .choice:hover { border-color: var(--navy); } }
+.qnav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+
+/* 結果 */
+.result h1 { font-size: 30px; line-height: 1.55; letter-spacing: .03em; margin: 0 0 16px; }
+.result section { margin-top: 56px; }
+.result h2 { font-size: 22px; line-height: 1.6; margin: 0 0 16px; }
+.first { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 28px; }
+/* アドバイスの題名は、一番長い18文字が1行に収まる大きさで、全部そろえる */
+.first > h3, summary .t { font-size: min(19px, calc((100vw - 70px) / 18.3)); line-height: 1.6; letter-spacing: 0; }
+.first > h3 { margin: 0 0 16px; }
+.no { color: var(--accent); margin-left: 10px; letter-spacing: 0; }
+.kicker { display: block; font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; font-size: 13px; line-height: 1.6; font-weight: 700; color: var(--muted); letter-spacing: .08em; }
+summary .kicker { display: none; }
+details[open] summary .kicker { display: block; }
+.advice .fiction { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
+details { border-top: 1px solid var(--line); }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { display: flex; align-items: baseline; list-style: none; cursor: pointer; padding: 16px 4px; font-weight: 700; color: var(--navy); }
+summary::-webkit-details-marker { display: none; }
+summary .t { flex: 1; word-break: auto-phrase; }
+summary::after { content: "＋"; margin-left: 6px; font-size: 15px; }
+details[open] summary::after { content: "−"; }
+details .advice { padding: 4px 4px 24px; }
+
+.advice { font-size: 16px; }
+.advice > :last-child { margin-bottom: 0; }
+.advice .check { background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; }
+.advice ol, .advice ul { margin: 0 0 1.2em; padding-left: 1.5em; }
+.advice li { margin-bottom: 6px; }
+.advice h4 { font-size: 15px; color: var(--navy); margin: 1.4em 0 .5em; }
+.advice .step { font-size: 17px; line-height: 1.6; margin: 2em 0 .6em; padding: 8px 12px 8px calc(12px + 1.4em); text-indent: -1.4em; background: var(--navy); color: var(--surface); border-radius: 8px; }
+.advice .label { border-bottom: 1px solid var(--navy); padding-bottom: 4px; }
+.advice .point { margin: 1.8em 0 1.2em; padding: 14px 18px; background: var(--surface); border: 1px solid var(--accent); border-left-width: 5px; border-radius: 8px; }
+.advice .point h4 { margin: 0 0 .4em; color: #a95512; }
+.advice .point > :last-child { margin-bottom: 0; }
+.advice .note { font-size: 14px; color: var(--muted); }
+.advice .schedule td:first-child { white-space: nowrap; font-weight: 700; color: var(--navy); }
+.advice dl { margin: 0 0 1.2em; }
+.advice dl div { padding: 10px 16px; background: #f1ede5; border-radius: 10px; }
+.advice dl .after { margin-top: 8px; background: var(--navy-soft); }
+.advice dl .after dt { color: var(--navy); }
+.advice dt { font-size: 14px; font-weight: 700; color: var(--muted); }
+.advice dd { margin: 0; }
+.advice blockquote { margin: 0 0 1.2em; background: var(--navy-soft); border-radius: 10px; padding: 14px 18px; }
+.advice blockquote p { margin: 0; }
+.advice table { width: 100%; border-collapse: collapse; margin: 0 0 1.2em; font-size: 15px; line-height: 1.65; background: var(--surface); }
+.advice th, .advice td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; word-break: auto-phrase; }
+.advice th { background: var(--navy-soft); color: var(--navy); font-weight: 700; }
+.advice .marks { list-style: none; padding: 0; }
+.advice .marks li { margin: 0; border-bottom: 1px solid var(--line); }
+.advice .marks label { display: flex; gap: 12px; align-items: flex-start; padding: 9px 4px; cursor: pointer; }
+.advice .marks input { flex: none; width: 22px; height: 22px; margin: 4px 0 0; accent-color: var(--navy); }
+
+.consult { background: var(--navy-soft); border-radius: var(--radius); padding: 32px 28px; }
+.consult h2 { font-size: min(21px, calc((100vw - 72px) / 16.4)); letter-spacing: 0; }
+.consult .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.copy-status { margin: 12px 0 0; font-size: 14px; }
+.copy-status:empty { margin: 0; }
+.copy-area { width: 100%; height: 180px; font: inherit; font-size: 16px; padding: 12px; border: 1px solid var(--navy); border-radius: 10px; }
+.again { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 0 32px; }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  main { padding: 32px 20px 56px; }
+  .start .catch { font-size: 16px; }
+  .btn-primary, .btn-ghost { width: 100%; }
+  .qnav .btn-primary { width: auto; }
+  .question h1 { font-size: 22px; }
+  .progress { margin-bottom: 24px; }
+  .result h1 { font-size: min(22px, calc((100vw - 40px) / 13.4)); letter-spacing: 0; }
+  .result section { margin-top: 44px; }
+  .first { padding: 22px 14px; }
+  .consult { padding: 26px 16px; }
+  .advice table { font-size: 14px; }
+  .advice th, .advice td { padding: 7px; }
+}
+</style>
+</head>
+<body>
+<header class="site-header"><div><a href="../index.html">オフィスマツオ</a></div></header>
+<main id="app"><noscript><p>この診断を使うには、ブラウザのJavaScriptを有効にしてください。</p></noscript></main>
+<footer><nav aria-label="サイトの案内"><a href="../services/index.html">サービスと料金</a><a href="../privacy/index.html">プライバシーポリシー</a></nav><p>&copy; オフィスマツオ 松尾隆弘</p></footer>
+
+<script>
+"use strict";
+
+var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe7q2_hIjnWbo7L6vINcAHowhrDMNCbb0qg3G1tJ8zzM8eirQ/viewform?usp=dialog";
+
+/* ---------- 件数の集計 ----------
+   Googleアナリティクスに送るのは次の4つだけ。本番のアドレスで開いたときだけ送る。
+   record("start")         診断を始めた → shindan_start
+   record("complete")      答え終えて結果を見た（1回の診断につき1度） → shindan_complete
+   record("result", "A")   そのときの結果 A〜E（1回の診断につき1度） → shindan_result_A 〜 shindan_result_E
+   record("consult")       相談ボタンを押した → shindan_consult
+   質問ごとの答え・点数・取り組む項目の番号は渡さない。解析が動かなくても、診断は止めない。 */
+function record(name, value) {
+  if (location.hostname !== "profile.matsuo03.com") return;
+  try { gtag("event", "shindan_" + name + (value ? "_" + value : "")); } catch (e) {}
+}
+
+/* ---------- 質問 ---------- */
+var Q1 = {
+  group: "今の状況",
+  short: "今の採用状況",
+  text: "現在の採用状況で、最も近いものはどれですか？",
+  choices: [
+    "求人がほとんど見られていない（閲覧数が少ない）",
+    "求人は見られているが、応募につながらない",
+    "応募は来るが、面接につながらない",
+    "求人の閲覧数や応募数を把握できていない"
+  ]
+};
+
+var ANSWERS = [
+  { label: "はい", mean: "できている", point: 0 },
+  { label: "一部だけ", mean: "できている部分もあるが、足りない", point: 1 },
+  { label: "いいえ", mean: "できていない", point: 2 },
+  { label: "わからない", mean: "状況を確かめられていない", point: 2 }
+];
+var NO = 2, UNKNOWN = 3;
+
+var ITEMS = {
+  2: {
+    group: "求人票の書き方",
+    short: "来てほしい人",
+    text: "どのような人に応募してほしいのか、具体的に決めていますか？",
+    example: "（例：必要な経験・スキル・資格、求める人物像などを整理している）",
+    title: "来てほしい人を決めましょう",
+    check: "現場の責任者に、来てほしい人の条件を聞いたことがあるか",
+    body: '<p>来てほしい人が決まっていないと、求人票に書くことも、選ぶ媒体も決まりません。</p>' +
+      '<ol><li>現場の責任者に「入った人に最初の3か月で任せたい仕事」を3つ挙げてもらう</li><li>その仕事に必要な経験・資格を「入社の時点で必要」と「入社後に教えられる」に分ける</li><li>「入社の時点で必要」に残ったものだけを、必須条件にする</li></ol>' +
+      '<table><tr><th>分け方</th><th>例（ルート営業）</th></tr><tr><td>入社の時点で必要</td><td>普通自動車免許</td></tr><tr><td>入社後に教えられる</td><td>商品の知識、見積書の作り方</td></tr><tr><td>あるとうれしい</td><td>接客や営業の経験</td></tr></table>'
+  },
+  3: {
+    group: "求人票の書き方",
+    short: "仕事の内容",
+    text: "誰と関わり、何を担当し、どのように仕事を進めるのか、1日の流れがわかるように書いていますか？",
+    example: "（例：「営業全般」だけで終わらせず、新規・既存、法人・個人、扱う商品、主な業務の流れまで書いている）",
+    title: "仕事内容を具体的に書きましょう",
+    check: "今の求人票の「仕事内容」の欄に、何が書いてあるか",
+    body: '<p>「営業全般」「製造業務」だけでは、応募者は実際にどんな仕事をするのかをイメージできません。今その仕事をしている社員に話を聞き、具体的な仕事内容を書き出してみましょう。</p>' +
+      '<h4 class="step">① 今の担当者に話を聞く</h4>' +
+      '<p>昨日の仕事を朝から順に話してもらい、次の3つを意識して聞きます。</p>' +
+      '<ul><li>誰と関わったか</li><li>何を担当したか</li><li>どのように仕事を進めたか</li></ul>' +
+      '<h4 class="step">② 仕事内容を2〜3文にまとめる</h4>' +
+      '<p>誰と関わり、何を担当し、どのように進める仕事なのかを簡潔に書きます。</p>' +
+      '<h4 class="step">③ 1日の流れを時刻つきで書く</h4>' +
+      '<p>代表的な1日を選び、朝から退社まで、4〜6行で順番に書いてください。</p>' +
+      '<h4 class="label">営業の例</h4>' +
+      '<dl><div><dt>直す前</dt><dd>ルート営業全般をお任せします</dd></div><div class="after"><dt>直した後</dt><dd>市内の飲食店約30社を車で回り、業務用食材の注文を受ける仕事です。新規開拓はありません</dd></div></dl>' +
+      '<h4 class="label">製造の例</h4>' +
+      '<dl><div><dt>直す前</dt><dd>工場内での製造業務</dd></div><div class="after"><dt>直した後</dt><dd>5人の班で金属部品の加工を担当します。図面を見て機械に材料をセットし、できた部品の寸法を測ります。最初は先輩と2人で進めます</dd></div></dl>' +
+      '<h4 class="label">営業職の1日のスケジュール例</h4>' +
+      '<table class="schedule"><tr><th>時刻</th><th>仕事</th><th>中身</th></tr><tr><td>8:30</td><td>出社・朝礼</td><td>当日の訪問先や注文内容を確認</td></tr><tr><td>9:30</td><td>取引先を訪問</td><td>飲食店4〜5社を訪問し、注文を受ける</td></tr><tr><td>12:00</td><td>昼休憩</td><td></td></tr><tr><td>13:00</td><td>事務作業</td><td>見積書の作成や注文内容の確認</td></tr><tr><td>15:00</td><td>取引先を訪問</td><td>残りの訪問先を回る</td></tr><tr><td>17:30</td><td>退社</td><td></td></tr></table>' +
+      '<div class="point"><h4>書くときの注意</h4>' +
+      '<p>1日の流れは、毎日同じとは限りません。「1日のスケジュール例」として、代表的な仕事の流れを紹介してください。</p>' +
+      '<p>仕事の大変な部分も、隠さずに書きます。応募者に仕事内容を理解してもらうために必要な情報です。</p>' +
+      '<ul><li>重い荷物を運ぶことがある</li><li>夏場は工場内が暑くなる</li><li>月末は事務作業が増える</li><li>繁忙期は残業が発生する</li></ul></div>'
+  },
+  4: {
+    group: "求人票の書き方",
+    short: "給与・残業・休日",
+    text: "給与の内訳、実際の残業時間、年間休日数などを、具体的な数字で書いていますか？",
+    example: "（例：基本給と手当の内訳、固定残業代の金額と時間数、超過分の支給、月平均残業時間、年間休日数）",
+    title: "給与・残業・休日を数字で書きましょう",
+    check: "求人票の給与の欄と、直近の勤怠の記録",
+    body: '<p>「給与は会社規定による」「残業少なめ」「週休2日制」だけでは、応募者は実際の待遇を比べられません。会社の資料や勤怠記録を確かめて、具体的な数字を書きましょう。</p>' +
+      '<h4 class="step">① 給与の内訳を確認する</h4>' +
+      '<p>基本給、各種手当、固定残業代に分けて金額を書きます。固定残業代がある場合は、対象の時間数と、超えた分を追加で支給することも明記してください。通勤手当など、条件によって金額が変わる手当は、支給条件も書きます。</p>' +
+      '<h4 class="step">② 実際の残業時間を調べる</h4>' +
+      '<p>直近1年間の勤怠記録から、募集する職種の月平均残業時間を集計します。全社員の平均だけを載せると、実際の働き方とずれることがあるため注意してください。</p>' +
+      '<h4 class="step">③ 年間休日数を確認する</h4>' +
+      '<p>就業規則と会社カレンダーで、年間休日数を調べます。有給休暇の日数とは分けて考えてください。</p>' +
+      '<dl><div><dt>直す前</dt><dd>月給24.5万円以上、残業少なめ、週休2日制</dd></div><div class="after"><dt>直した後</dt><dd>月給24万5,000円（基本給21万円、固定残業代3万5,000円・20時間分。超えた分は別に支給）。営業職の残業は月平均12時間、年間休日は115日</dd></div></dl>'
+  },
+  5: {
+    group: "求人票の書き方",
+    short: "見出しと応募条件",
+    text: "求人の見出しやアピール内容と、応募条件の中身は合っていますか？",
+    example: "（例：「未経験歓迎」と書きながら、実務経験を必須にしていない。必須条件と歓迎条件を分けている）",
+    title: "見出しと応募条件をそろえましょう",
+    check: "求人票の見出しと、必須条件の欄",
+    body: '<p>「未経験歓迎」と書いているのに、応募条件に「実務経験2年以上」とあると、応募者は自分が応募できるのか迷ってしまいます。次の3つを確認しましょう。</p>' +
+      '<h4 class="step">① 見出しと応募条件を並べて読む</h4>' +
+      '<ul><li>求人の見出しと、必須条件・歓迎条件を並べて確認する</li><li>仕事内容やアピール欄も読み、矛盾がないかを確認する</li></ul>' +
+      '<h4 class="step">② 表現の食い違いを探す</h4>' +
+      '<ul><li>「未経験歓迎」なのに、経験が必須になっていないか</li><li>「業界未経験歓迎」なのに、同じ業界での経験が必須になっていないか</li><li>「残業なし」と書いているのに、実際には残業が発生していないか</li></ul>' +
+      '<h4 class="step">③ 実態に合う表現に直す</h4>' +
+      '<ul><li>必要な経験は「必須条件」に書く</li><li>あれば望ましい経験は「歓迎条件」に書く</li><li>実際には応募できない人を歓迎するような見出しは直す</li></ul>' +
+      '<h4 class="label">例</h4>' +
+      '<dl><div><dt>直す前</dt><dd>見出しは「未経験歓迎」、必須条件は「営業経験2年以上」</dd></div><div class="after"><dt>直した後</dt><dd>見出しは「業界未経験歓迎」、必須条件は「営業か接客の経験」、歓迎条件は「食品業界の経験」</dd></div></dl>' +
+      '<div class="point"><h4>ポイント</h4>' +
+      '<p>必須条件を増やしすぎると、応募できる人を狭めてしまいます。本当に必要な条件と、あれば望ましい条件を分けてください。</p></div>'
+  },
+  6: {
+    group: "給与・休日などの条件",
+    short: "給与の比較",
+    text: "同じ地域・同じ職種の求人と、自社の給与水準を定期的に比較していますか？",
+    example: "（例：同じ地域の企業の同職種・同程度の経験を求める求人と給与を比較している）",
+    title: "他社の求人と待遇を比べましょう",
+    check: "今の給与を、誰がいつ、何をもとに決めたか",
+    body: '<p>自社の給与や休日が、同じ地域の同じ職種の求人と比べてどうなのかを確認しましょう。</p>' +
+      '<h4 class="step">① 同じ職種の求人を5件選ぶ</h4>' +
+      '<p>ハローワークインターネットサービスや求人サイトで、同じ市区町村・同じ職種の求人を5件探します。できるだけ、雇用形態や勤務時間、必要な経験も近い求人を選んでください。</p>' +
+      '<h4 class="step">② 比較表に書き写す</h4>' +
+      '<p>自社と他社について、次の項目を表にまとめます。</p>' +
+      '<ul><li>月給の下限・上限</li><li>年間休日</li><li>月平均残業時間</li><li>固定残業代の有無</li><li>必須の経験</li></ul>' +
+      '<p>給与は、まず月給の下限同士を比べます。固定残業代や手当の有無も確認してください。</p>' +
+      '<h4 class="step">③ 自社が勝っている項目を1つ選ぶ</h4>' +
+      '<p>選んだ項目は、求人票の最初のほうに書きます。比較表は、求人を出すときと、半年に1回を目安に更新してください。</p>'
+  },
+  7: {
+    group: "給与・休日などの条件",
+    short: "給与以外の条件",
+    text: "給与以外にも、休日・勤務時間・応募条件など、応募者に選ばれるために見直せる条件を検討していますか？",
+    example: "（例：年間休日を増やす、残業を減らす、応募に必要な経験年数を見直す）",
+    title: "給与以外の条件も見直しましょう",
+    check: "休日や勤務時間を変えるとき、誰の承認が要るか",
+    body: '<p>給与をすぐに上げることが難しくても、働き方や応募条件を見直すことで、応募しやすい求人にできる場合があります。<br>次の項目から、自社で見直せそうなものを探してみてください。</p>' +
+      '<h4 class="step">1. 応募条件を見直す</h4>' +
+      '<ul class="marks"><li><label><input type="checkbox"><span>必須の経験年数を短くする、または外す</span></label></li><li><label><input type="checkbox"><span>入社後に教育できる仕事は、未経験でも応募できるようにする</span></label></li></ul>' +
+      '<h4 class="step">2. 勤務時間を見直す</h4>' +
+      '<ul class="marks"><li><label><input type="checkbox"><span>始業・終業の時刻を選べるようにする</span></label></li><li><label><input type="checkbox"><span>週4日勤務や短時間勤務でも応募できるようにする</span></label></li></ul>' +
+      '<h4 class="step">3. 残業を減らす</h4>' +
+      '<ul class="marks"><li><label><input type="checkbox"><span>残業が多い曜日の仕事を、ほかの社員と分担する</span></label></li><li><label><input type="checkbox"><span>業務の進め方や担当人数を見直す</span></label></li></ul>' +
+      '<h4 class="step">4. 休日を見直す</h4>' +
+      '<ul class="marks"><li><label><input type="checkbox"><span>年間休日を増やせないか検討する</span></label></li></ul>' +
+      '<h4 class="step">5. 教育・資格取得を支援する</h4>' +
+      '<ul class="marks"><li><label><input type="checkbox"><span>資格取得費用を会社が負担する</span></label></li><li><label><input type="checkbox"><span>入社後の研修や先輩社員による教育体制を整える</span></label></li></ul>' +
+      '<h4 class="step">6. 勤務地や通勤条件を見直す</h4>' +
+      '<ul class="marks"><li><label><input type="checkbox"><span>転勤の範囲を見直す</span></label></li><li><label><input type="checkbox"><span>勤務地を選べるようにする</span></label></li></ul>' +
+      '<div class="point"><h4>ポイント</h4><p>すべてを変える必要はありません。自社で実現できそうなものを1つ選び、実際に変更できるか検討しましょう。その際、今いる社員の条件と差が出ないかも確かめます。求人票に掲載するのは、会社として実施できることが確定してからにしてください。</p></div>'
+  },
+  8: {
+    group: "求人媒体・掲載後の改善",
+    short: "求人媒体の選び方",
+    text: "採用したい人に合わせて、求人媒体を選んでいますか？",
+    example: "（例：近所で働きたい人に来てほしいので、地域の求人に強い媒体を選んでいる）",
+    title: "来てほしい人に合う媒体を選びましょう",
+    check: "今の媒体を選んだ理由と、契約した人",
+    body: '<p>求人を出す場所によって、見ている人は異なります。まずは、次の3つを試してみましょう。</p>' +
+      '<h4 class="step">① これまでに入社した人に聞く</h4>' +
+      '<p>「何を見て求人を知りましたか？」「何が決め手で応募しましたか？」の2つを聞いてください。求人検索サイトで求人を知り、会社のホームページを見て応募を決める人もいます。</p>' +
+      '<h4 class="step">② 媒体の候補を選ぶ</h4>' +
+      '<table><tr><th>来てほしい人</th><th>候補になる方法</th></tr><tr><td>近所で働きたい人・パート</td><td>ハローワーク、地域の求人サイト、求人情報誌、店頭の貼り紙</td></tr><tr><td>経験のある転職者</td><td>転職サイト、人材紹介、スカウト型サービス</td></tr><tr><td>未経験者・若い世代</td><td>求人検索サイト、転職・就職サイト、自社の採用ページ、SNS</td></tr><tr><td>資格や専門技術を持つ人</td><td>職種に特化した求人サイト、スカウト型サービス、社員からの紹介</td></tr></table>' +
+      '<p class="note">※媒体の利用者層や効果は、地域・職種・雇用形態によって異なります。</p>' +
+      '<h4 class="label">媒体の種類</h4>' +
+      '<ul><li><b>求人検索サイト</b>：Indeedや求人ボックスなど。幅広い求人を検索する人に見てもらえる</li><li><b>転職サイト</b>：転職を考えている人が求人を探すサイト</li><li><b>人材紹介</b>：紹介会社から条件に合う人を紹介してもらう方法。採用時に費用が発生することが多い</li><li><b>スカウト型サービス</b>：会社から候補者に直接声をかける方法</li></ul>' +
+      '<h4 class="step">③ まずは1つ試してみる</h4>' +
+      '<p>今使っている媒体で応募が集まっていなければ、別の媒体を1つ試してみてください。人材紹介のように採用費用が高くなりやすい方法もあるため、費用も含めて無理なく試せる媒体を選びます。掲載後は閲覧数や応募数を確認し、効果があったかを振り返りましょう。</p>'
+  },
+  9: {
+    group: "求人媒体・掲載後の改善",
+    short: "閲覧数と応募数",
+    text: "求人の閲覧数と応募数を、月に1回は確認し、求人の見直しに使っていますか？",
+    example: "（例：閲覧数は多いのに応募が少ない場合、給与や仕事内容、応募条件を見直している）",
+    title: "閲覧数と応募数を確認しましょう",
+    check: "閲覧数と応募数を見られる画面があるか（なければ媒体の担当者に聞く）",
+    body: '<p>求人は、掲載して終わりにせず、閲覧数や応募数を定期的に確認しましょう。数字を見ると、求人のどこを直せばよいか判断しやすくなります。</p>' +
+      '<h4 class="step">① 毎月同じ日に数字を記録する</h4>' +
+      '<p>求人媒体の管理画面を開き、次の数字を書き留めます。</p>' +
+      '<ul><li>求人の閲覧数</li><li>応募数</li><li>面接した人数</li></ul>' +
+      '<p>できれば、応募率（応募数÷閲覧数×100）も計算してください。</p>' +
+      '<h4 class="step">② 数字を見て、直す所を1つ決める</h4>' +
+      '<table><tr><th>数字の様子</th><th>先に直す所</th></tr><tr><td>閲覧数が少ない</td><td>職種名、勤務地の書き方、求人媒体</td></tr><tr><td>閲覧数は多いが応募が少ない</td><td>給与・休日、仕事内容、必須条件</td></tr><tr><td>応募はあるが面接が少ない</td><td>応募後の連絡の早さ、日程調整</td></tr><tr><td>面接はできているが採用できない</td><td>面接内容、選考基準、条件の説明</td></tr></table>' +
+      '<h4 class="step">③ 翌月の数字と比べる</h4>' +
+      '<p>直す項目は一度に増やさず、まずは1つに絞ります。翌月に同じ数字を確認し、直す前と比べてください。いくつも同時に変えると、どの変更が効果につながったのか判断しにくくなります。</p>' +
+      '<div class="point"><h4>ポイント</h4>' +
+      '<p>職種名は、求職者が検索するときに使う一般的な言葉にしてください。社内だけで使っている呼び名では、仕事内容が伝わらなかったり、検索で見つけてもらいにくくなったりします。</p></div>'
+  },
+  10: {
+    group: "応募後の対応",
+    short: "応募後の連絡",
+    text: "応募があったら、原則2営業日以内に応募者へ最初の連絡ができていますか？",
+    example: "（例：担当者が不在の日に代わる人を決めている。すぐに選考日程を決められない場合も、受付の連絡と今後の連絡予定を伝えている）",
+    title: "応募には2営業日以内に連絡しましょう",
+    check: "応募の通知が、今は誰に届いているか",
+    body: '<p>応募したのに会社から連絡がないと、応募者は不安になり、ほかの会社の選考に進んでしまうことがあります。担当者が不在でも応募を見落とさず、早めに連絡できる体制を整えましょう。</p>' +
+      '<h4 class="step">① 直近の応募3件を確認する</h4>' +
+      '<p>応募日と、最初に応募者へ連絡した日を見て、何日かかっているかを調べます。</p>' +
+      '<h4 class="step">② 応募を確認する体制を整える</h4>' +
+      '<ul><li>応募通知が届くメールアドレスを、2人以上で確認できるようにする</li><li>応募対応の担当者を決める</li><li>担当者が不在の日に代わる人を決める</li></ul>' +
+      '<h4 class="step">③ 受付メールを保存しておく</h4>' +
+      '<p>応募があったら、原則2営業日以内に受付メールを送ります。面接日程がすぐに決まらない場合も、応募を受け付けたことと、次に連絡する予定日を伝えてください。</p>' +
+      '<h4 class="label">受付メールの例</h4>' +
+      '<blockquote><p>〇〇様</p><p>このたびは、当社の求人にご応募いただき、ありがとうございます。</p><p>採用担当の〇〇です。</p><p>ご応募いただいた内容を確認いたします。</p><p>〇月〇日までに、面接の日程または今後の選考について改めてご連絡いたします。</p><p>ご不明な点がございましたら、このメールにご返信ください。</p><p>どうぞよろしくお願いいたします。</p></blockquote>' +
+      '<p>「〇月〇日」には、必ず連絡できる日付を入れます。</p>' +
+      '<div class="point"><h4>ポイント</h4>' +
+      '<p>面接日程が決まっていなくても、まずは受付連絡を送ってください。応募が届いていることと、次にいつ連絡が来るかが応募者に伝わります。</p></div>'
+  },
+  11: {
+    group: "応募後の対応",
+    short: "選考の流れ",
+    text: "選考回数、面接方法、結果連絡の目安など、選考の進め方を応募者に伝えていますか？",
+    example: "（例：面接は2回、1次面接はオンライン対応可能、結果は面接後1週間以内に連絡する）",
+    title: "選考の流れを先に伝えましょう",
+    check: "直近の応募者に送った連絡の文",
+    body: '<p>応募者は、応募した後に何回面接があるのか、いつ結果がわかるのかを気にしています。選考の流れを事前に伝え、応募者が予定を立てやすいようにしましょう。</p>' +
+      '<ol><li>選考回数と、段階ごとの面接方法・面接場所・面接時間・結果連絡の目安を社内で決める</li><li>求人票の「選考の流れ」の欄に書く</li><li>応募受付の連絡にも同じ内容を添える</li></ol>' +
+      '<h4 class="label">選考の流れの例</h4>' +
+      '<blockquote><p>面接は2回です。</p><p>1次面接：オンライン（約30分）</p><p>2次面接：本社で対面（約60分）</p><p>選考結果は、それぞれの面接後1週間以内にご連絡します。</p></blockquote>' +
+      '<div class="point"><h4>ポイント</h4>' +
+      '<p>選考の流れが先にわかると、応募者は安心して応募でき、面接の日程調整もしやすくなります。</p></div>'
+  }
+};
+var LAST = 11;
+
+/* ---------- 結果の文 ---------- */
+var AREAS = {
+  A: { items: [2, 3, 4, 5], head: "求人票の書き方", why: "仕事の中身や条件が読み取れないと、求職者は「自分には無理そう」「条件が不安」と感じて応募をためらいます。" },
+  B: { items: [6, 7], head: "給与や休日などの条件", why: "求職者は、いくつもの求人を並べて見ています。条件で見劣りしていると、文章を直しても応募は増えにくいでしょう。" },
+  C: { items: [8, 9], head: "求人媒体と掲載後の見直し", why: "求人票の中身がよくても、来てほしい人の目に触れなければ応募にはつながりません。" },
+  D: { items: [10, 11], head: "応募が来た後の対応", why: "求職者は、ほかの会社にも同時に応募していることがあります。連絡が遅れると、面接の前に辞退されやすくなります。" },
+  E: { items: [], head: "大きな抜けは見当たりません", why: "答えていただいた範囲での結果です。それでも採用が進まないなら、質問だけではわからない原因があるのかもしれません。募集している地域に働き手が少ない、仕事の魅力が社外に伝わっていない、といった場合です。" }
+};
+var CONSULT = { head: "今の求人票を見せてください", body: ["採用の問題点と、優先して直す所を一緒に整理します。", "人事・採用に30年携わってきた松尾が、30分の無料相談でお話しします。", "ご用意いただくのは、今使っている求人票と、この診断結果だけです。"] };
+var CONSULT_D = { head: "面接までの流れを見直しませんか？", body: ["今の求人票と、応募が来てから面接までの流れを教えてください。面接につながらない原因と、優先して直す所を一緒に整理します。", "人事・採用に30年携わってきた松尾が、30分の無料相談でお話しします。ご用意いただくのは、今使っている求人票と、この診断結果だけです。"] };
+
+/* ---------- 診断 ----------
+   a[1] は Q1 の答え（0〜3）、a[2]〜a[11] は ANSWERS の番号（0〜3） */
+/* Q1 の答えごとに、左の組から順に見て、「はい」以外がある組で止める */
+var LOOK_ORDER = [
+  [[8], [9], [2, 3, 4, 5], [6, 7], [10, 11]],
+  [[2, 3, 4, 5, 6, 7], [8, 9], [10, 11]],
+  [[10, 11]],
+  [[9]]
+];
+var TIE_ORDER = ["D", "A", "C", "B"]; /* 同じ割合のとき、左が優先 */
+
+function diagnose(a) {
+  function point(n) { return ANSWERS[a[n]].point; }
+  function notYes(n) { return point(n) > 0; }
+  function ratio(k) {
+    var items = AREAS[k].items;
+    return items.reduce(function (s, n) { return s + point(n); }, 0) / (items.length * 2);
+  }
+  var rest = [];
+  for (var n = 2; n <= LAST; n++) if (notYes(n)) rest.push(n);
+  if (!rest.length) return { area: "E", first: null, next: [] };
+
+  var look = [];
+  for (var g = 0; g < LOOK_ORDER[a[1]].length && !look.length; g++) look = LOOK_ORDER[a[1]][g].filter(notYes);
+  var areas = TIE_ORDER.filter(function (k) {
+    return !look.length || AREAS[k].items.some(function (n) { return look.indexOf(n) >= 0; });
+  });
+  var area = areas.reduce(function (best, k) { return ratio(k) > ratio(best) ? k : best; });
+
+  var first = AREAS[area].items.filter(function (n) {
+    return !look.length || look.indexOf(n) >= 0;
+  }).reduce(function (best, n) { return point(n) > point(best) ? n : best; });
+
+  var next = rest.filter(function (n) { return n !== first; });
+  if (a[2] >= NO && first !== 2) next = [2].concat(next.filter(function (n) { return n !== 2; }));
+  return { area: area, first: first, next: next };
+}
+
+/* ---------- 画面 ----------
+   step 0：最初の画面 ／ 1〜11：質問 ／ 12：結果 */
+var app = document.getElementById("app");
+var RESULT = LAST + 1;
+var answers = {};
+var step = 0;
+var counted = false;
+var shownAt = 0;
+
+function firstOpen() {
+  for (var n = 1; n <= LAST; n++) if (answers[n] === undefined) return n;
+  return RESULT;
+}
+
+function render(n, focus) {
+  step = n;
+  if (n === 0) app.innerHTML = startHTML();
+  else if (n === RESULT) app.innerHTML = resultHTML(diagnose(answers));
+  else app.innerHTML = questionHTML(n);
+  shownAt = Date.now();
+  window.scrollTo(0, 0);
+  if (focus) app.querySelector("h1").focus({ preventScroll: true });
+  if (n === RESULT && !counted) {
+    counted = true;
+    record("complete");
+    record("result", diagnose(answers).area);
+  }
+}
+
+/* ブラウザやスマホの「戻る」でも、1つ前の質問に戻れるようにする */
+var historyOK = true;
+function setHistory(method, n) {
+  try { history[method]({ step: n }, ""); } catch (e) { historyOK = false; }
+}
+function forward(n) { setHistory("pushState", n); render(n, true); }
+function back() { if (historyOK) history.back(); else render(step - 1, true); }
+
+window.addEventListener("popstate", function (e) {
+  var want = e.state && e.state.step || 0;
+  var open = firstOpen();
+  var n = want <= open ? want : (open === 1 ? 0 : open);
+  if (n !== want) setHistory("replaceState", n);
+  render(n, true);
+});
+
+function restart() {
+  answers = {};
+  counted = false;
+  forward(0);
+}
+
+function startHTML() {
+  return '<div class="start"><h1 tabindex="-1">採用活動の10項目チェックリスト</h1>' +
+    '<p class="catch">応募が来ない、面接につながらない。最初に何を直すかがわかります</p>' +
+    '<p>見直す所は、求人票の書き方だけとは限りません。給与や休日の条件、媒体の選び方、応募が来た後の連絡まで、順に確かめます。答え終わると、最初に取り組むことを手順つきで表示します。</p>' +
+    '<ul class="notes"><li>今出している求人を1つ思い浮かべて答えてください</li><li>登録は不要です。会社名やお名前も聞きません</li><li>答えた内容は送信しません。診断結果の件数とページの見られ方は、サイトのアクセス解析で集計します</li></ul>' +
+    '<p class="author">作った人：松尾隆弘（人事歴30年・面接1,000人以上）</p>' +
+    '<button type="button" class="btn btn-primary" data-act="start">診断を始める</button></div>';
+}
+
+function questionHTML(n) {
+  var q = n === 1 ? Q1 : ITEMS[n];
+  var list = n === 1
+    ? Q1.choices.map(function (c) { return "<b>" + c + "</b>"; })
+    : ANSWERS.map(function (c) { return "<b>" + c.label + "</b><small>" + c.mean + "</small>"; });
+  return '<div class="question">' +
+    '<div class="progress"><div class="bar" aria-hidden="true"><i style="width:' + Math.round(n / LAST * 100) + '%"></i></div><span>' + n + " / " + LAST + "</span></div>" +
+    '<p class="eyebrow">' + q.group + "</p>" +
+    '<h1 tabindex="-1" aria-describedby="qtext">Q' + n + ". " + q.short + "</h1>" +
+    '<p class="qtext" id="qtext">' + q.text + "</p>" +
+    (q.example ? '<p class="example">' + q.example + "</p>" : "") +
+    '<div class="choices" role="group" aria-labelledby="qtext">' + list.map(function (html, i) {
+      return '<button type="button" class="choice" data-act="answer" data-value="' + i + '" aria-pressed="' + (answers[n] === i) + '">' + html + "</button>";
+    }).join("") + "</div>" +
+    '<div class="qnav"><button type="button" class="btn-text" data-act="back">戻る</button>' +
+    (answers[n] !== undefined ? '<button type="button" class="btn btn-primary" data-act="next">次へ</button>' : "") +
+    "</div></div>";
+}
+
+function adviceHTML(n) {
+  return '<div class="advice">' +
+    (answers[n] === UNKNOWN ? '<p class="check"><b>先に確かめること：</b>' + ITEMS[n].check + "</p>" : "") +
+    ITEMS[n].body +
+    (n <= 5 ? '<p class="fiction">例文に出てくる会社は、どれも架空です。</p>' : "") + "</div>"; /* 会社の例文があるのは Q2〜Q5 */
+}
+
+function resultLabel(r) { return r.area === "E" ? "診断結果" : "最初に見直す所"; }
+
+function resultHTML(r) {
+  var area = AREAS[r.area];
+  var consult = r.area === "D" ? CONSULT_D : CONSULT;
+  var html = '<div class="result"><p class="eyebrow">' + resultLabel(r) + '</p><h1 tabindex="-1">' + area.head + "</h1><p>" + area.why + "</p>";
+  if (r.first) {
+    html += '<section><h2>最初に取り組むこと</h2><div class="first"><h3><span class="kicker">改善アドバイス<span class="no">Q' + r.first + "</span></span>" + ITEMS[r.first].title + "</h3>" +
+      adviceHTML(r.first) + "</div></section>";
+  }
+  if (r.next.length) {
+    html += "<section><h2>次に見直すこと</h2>" + r.next.map(function (n) {
+      return '<details><summary><span class="t"><span class="kicker">改善アドバイス<span class="no">Q' + n + "</span></span>" + ITEMS[n].title + "</span></summary>" + adviceHTML(n) + "</details>";
+    }).join("") + "</section>";
+  }
+  return html + '<section class="consult"><h2>' + consult.head + "</h2>" +
+    consult.body.map(function (t) { return "<p>" + t + "</p>"; }).join("") +
+    '<div class="btns"><button type="button" class="btn btn-ghost" data-act="copy">結果をコピーする</button>' +
+    '<a class="btn btn-primary" data-act="consult" href="' + FORM_URL + '" target="_blank" rel="noopener noreferrer">無料相談を申し込む</a></div>' +
+    '<p class="copy-status" role="status"></p></section>' +
+    '<div class="again"><button type="button" class="btn-text" data-act="back">戻る</button><button type="button" class="btn-text" data-act="restart">最初からやり直す</button></div></div>';
+}
+
+/* ---------- 結果のコピー ---------- */
+function resultText() {
+  var r = diagnose(answers);
+  var out = ["採用活動の10項目チェックリスト 診断結果", "", resultLabel(r) + "：" + AREAS[r.area].head, AREAS[r.area].why];
+  if (r.first) out.push("", "■最初に取り組むこと", "・" + ITEMS[r.first].title);
+  if (r.next.length) out.push("", "■次に見直すこと", r.next.map(function (n) { return "・" + ITEMS[n].title; }).join("\n"));
+  out.push("", "■答えた内容", "Q1. " + Q1.text, "→ " + Q1.choices[answers[1]]);
+  for (var n = 2; n <= LAST; n++) out.push("Q" + n + ". " + ITEMS[n].text, "→ " + ANSWERS[answers[n]].label);
+  return out.join("\n");
+}
+
+function copyByField(text) {
+  var t = document.createElement("textarea");
+  t.value = text;
+  t.readOnly = true;
+  t.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+  document.body.appendChild(t);
+  t.select();
+  t.setSelectionRange(0, text.length);
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  t.remove();
+  return ok;
+}
+
+function copyResult() {
+  var text = resultText();
+  var status = app.querySelector(".copy-status");
+  function done() { status.textContent = "コピーしました"; }
+  function other() {
+    if (copyByField(text)) return done();
+    status.textContent = "コピーできませんでした。下の文を選んでコピーしてください";
+    if (!app.querySelector(".copy-area")) {
+      var t = document.createElement("textarea");
+      t.className = "copy-area";
+      t.readOnly = true;
+      t.setAttribute("aria-label", "診断結果の文");
+      t.value = text;
+      status.after(t);
+    }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, other);
+  else other();
+}
+
+app.addEventListener("click", function (e) {
+  var el = e.target.closest("[data-act]");
+  if (!el) return;
+  var act = el.dataset.act;
+  if (act === "copy") return copyResult();
+  if (act === "consult") return record("consult");
+  /* 続けて2回押したとき、次の質問まで答えてしまうのを防ぐ */
+  if (Date.now() - shownAt < 300) return;
+  if (act === "start") { record("start"); forward(1); }
+  else if (act === "answer") { answers[step] = Number(el.dataset.value); forward(step + 1); }
+  else if (act === "next") forward(step + 1);
+  else if (act === "back") back();
+  else if (act === "restart") restart();
+});
+
+setHistory("replaceState", 0);
+render(0, false);
+</script>
+</body>
+</html>
